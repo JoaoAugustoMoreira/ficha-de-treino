@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.2 — 2026-12-27 · backup inteiro e erro com a causa certa
+- **Importar backup no modo local:** para quem já tinha perfil, o último treino importado aparecia na tela, mas podia não ser gravado e sumia ao reabrir. Agora entra na lista antes de gravar.
+- **Mensagem de erro:** no modo local, treino, perfil ou backup que não foi gravado dizia "Verifique a conexão". Agora diz que o problema é o navegador e o que fazer.
+
 ## 0.19.1 — 2026-12-27 · o Kora não finge que salvou
 Um amigo (sem convite, no **modo local**) preencheu o questionário, o app disse "Plano criado", e ao fechar e abrir de novo voltou ao começo: o navegador dele não guardava os dados. A correção tinha sido feita como 0.17.2 em outra branch e nunca entrou na versão principal; agora entrou.
 - **Por quê:** no modo local, se o navegador bloqueia ou apaga o armazenamento (aba anônima, navegador de dentro do WhatsApp/Instagram, cookies bloqueados), a gravação falhava em silêncio e a tela mostrava sucesso.

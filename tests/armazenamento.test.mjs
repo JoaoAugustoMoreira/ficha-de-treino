@@ -27,3 +27,24 @@ test("armazenamento: navegador que não guarda nada não finge que salvou", () =
   assert.match(app, /if\(!this\.saveLocal\(\)\) throw/, "no modo local, gravação que falhou vira erro na tela");
   assert.match(app, /function noSaveWarn\(\)/, "aviso para quem está num navegador que apaga tudo");
 });
+
+test("armazenamento: importar backup grava também o último treino", async () => {
+  const src = app.slice(app.indexOf("async function importBackup"), app.indexOf("/* ---------- análise pelo Claude"));
+  const montar = (falha) => {
+    const state = { sessions: [{ type: "session", ts: 1 }], checkins: [], pf: null, prefs: { extra: {} } };
+    const gravado = { sessions: [] };
+    const status = [];
+    /* igual ao modo local: cada put grava a lista inteira que está na memória */
+    const store = { async put() { if (falha) throw new Error("local"); gravado.sessions = state.sessions.map((s) => s.ts); } };
+    const importar = new Function("state", "store", "setStatus", "render", "falhaMsg", src + "; return importBackup;")(state, store, (t) => status.push(t), () => {}, (t) => t);
+    return { state, gravado, status, importar };
+  };
+  const bk = JSON.stringify({ kora: 1, sessions: [2, 3].map((ts) => ({ type: "session", ts })) });
+  const ok = montar(false);
+  await ok.importar(bk);
+  assert.deepEqual(ok.gravado.sessions, [1, 2, 3]);
+  const ruim = montar(true);
+  await ruim.importar(bk);
+  assert.deepEqual(ruim.state.sessions.map((s) => s.ts), [1], "o que não gravou não fica na tela como importado");
+  assert.match(ruim.status.at(-1), /Falha ao importar/);
+});

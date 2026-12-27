@@ -144,6 +144,8 @@ function render(){ hideTip(); $("#day").onclick=null; $("#day").onchange=null; $
   if(isTrainDay()){ $("#day").insertAdjacentHTML("afterbegin",dayChips()); $$(".dchip").forEach(b=>b.onclick=()=>{ flushDraft(); state.current=b.dataset.k; state.leve=deloadAtivo(); render(); window.scrollTo({top:0}); }); const on=$(".dchip[aria-pressed=true]"); if(on) on.scrollIntoView({block:"nearest",inline:"center"}); }
 }
 /* ---------- início: resumo do dia e atalhos ---------- */
+/* por que não salvou: na conta costuma ser a conexão; no modo local é sempre o navegador */
+function falhaMsg(naConta){ return store.mode!=="local"?naConta:!store.lsOk?"Este navegador não guarda dados: abra pelo app do Claude.":"Este navegador não conseguiu guardar. Libere espaço no aparelho e tente de novo."; }
 function noSaveWarn(){ return store.mode==="local"&&!store.lsOk?`<article class="card koranosave"><div class="exname">Este navegador não está guardando o Kora</div>
   <p class="exnote">O que você preencher aqui <b>some quando fechar a página</b>. Isso acontece em aba anônima, no navegador de dentro do WhatsApp ou do Instagram e com cookies bloqueados.</p>
   <p class="exnote">Abra o link <b>no app do Claude, entrando na sua conta</b>, ou no Safari/Chrome normal.</p></article>`:""; }
@@ -344,7 +346,7 @@ async function saveProfile(){
   /* 2 semanas de volta gradual contam do dia em que a pessoa disse que quase não faz musculação */
   if(pf.freqMusc==="0-1"&&(!state.pf||state.pf.freqMusc!=="0-1")) pf.retorno=todayISO();
   const old=state.pf; state.pf=pf; state.plan=withExtras(buildPlan(pf)); state.editing=false;
-  try{ await store.put("perfil",pf); setStatus(old?"Plano atualizado.":"Plano criado. Bom treino!"); }catch(e){ setStatus(store.mode==="local"&&!store.lsOk?"Este navegador não guarda dados: abra pelo app do Claude.":"Não consegui salvar o perfil. Tente de novo."); }
+  try{ await store.put("perfil",pf); setStatus(old?"Plano atualizado.":"Plano criado. Bom treino!"); }catch(e){ setStatus(falhaMsg("Não consegui salvar o perfil. Tente de novo.")); }
   state.current=old?"inicio":"plano"; render(); window.scrollTo({top:0});
 }
 function defaultTab(){ const t=new Date().getDay(); const d=state.plan&&state.plan.days.find(x=>x.dow.includes(t)); return d?d.key:(state.plan&&state.plan.cardio.dias.includes(t)?"cardio":(state.plan?state.plan.days[0].key:"perfil")); }
@@ -554,7 +556,7 @@ async function saveDay(){
   return persist(s,d.key+"x",d.key+"-w"); }
 async function persist(s,...prefixes){ const btn=$("#saveBtn"); btn.disabled=true;
   try{ state.sessions.push(s); await store.put("s_"+s.ts,s); setStatus(s.cardio?`Cardio salvo em ${dstr(s.date)}.`:`Treino salvo em ${dstr(s.date)}. No próximo, a ficha já mostra as cargas novas.`); for(const p of prefixes) await clearDayDraft(p); state.leve=deloadAtivo(); render(); window.scrollTo({top:0}); }
-  catch(e){ state.sessions.pop(); setStatus("Não foi possível salvar. Verifique a conexão e tente de novo."); }
+  catch(e){ state.sessions.pop(); setStatus(falhaMsg("Não foi possível salvar. Verifique a conexão e tente de novo.")); }
   btn.disabled=false; }
 
 /* ---------- histórico, gráficos e recuperação ---------- */
@@ -765,12 +767,13 @@ async function copyBackup(){ try{ await navigator.clipboard.writeText(backupText
 async function importBackup(txt){ let o; try{ o=JSON.parse(String(txt||"").trim()); }catch(e){ setStatus("Texto de backup inválido: copie o texto inteiro, do { até o }."); return; }
   const ids=new Set(state.sessions.map(s=>s.ts)); const add=(o.sessions||[]).filter(s=>s&&s.type==="session"&&!ids.has(s.ts));
   const wk=new Set((state.checkins||[]).map(c=>c.week)); const ck=(o.checkins||[]).filter(c=>c&&c.week&&!wk.has(c.week));
-  try{ for(const s of add){ await store.put("s_"+s.ts,s); state.sessions.push(s); }
-    for(const c of ck){ state.checkins.push(c); await store.put("ck_"+c.week,c); }
+  /* entra na lista antes de gravar: no modo local o put grava a lista inteira, e o último treino ficava de fora */
+  try{ for(const s of add){ state.sessions.push(s); try{ await store.put("s_"+s.ts,s); }catch(e){ state.sessions.pop(); throw e; } }
+    for(const c of ck){ state.checkins.push(c); try{ await store.put("ck_"+c.week,c); }catch(e){ state.checkins.pop(); throw e; } }
     if(o.pf&&!state.pf){ state.pf=o.pf; await store.put("perfil",o.pf); }
     if(o.prefs&&!(state.prefs&&state.prefs.extra)){ state.prefs=Object.assign({swap:{}},o.prefs,state.prefs&&Object.keys(state.prefs.swap||{}).length?{swap:state.prefs.swap}:{}); await store.put("prefs",state.prefs); }
     if(state.pf){ state.plan=withExtras(buildPlan(state.pf)); state.editing=false; if(state.current==="onb") state.current="inicio"; }
-    render(); setStatus(`${add.length} treino${add.length===1?"":"s"} importado${add.length===1?"":"s"}.`); }catch(e){ setStatus("Falha ao importar. Tente de novo."); } }
+    render(); setStatus(`${add.length} treino${add.length===1?"":"s"} importado${add.length===1?"":"s"}.`); }catch(e){ setStatus(falhaMsg("Falha ao importar. Tente de novo.")); } }
 
 /* ---------- análise pelo Claude ---------- */
 let sampleFn=null, askCtl=null;
