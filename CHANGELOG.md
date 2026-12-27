@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.1 — 2026-12-27 · o Kora não finge que salvou
+Um amigo (sem convite, no **modo local**) preencheu o questionário, o app disse "Plano criado", e ao fechar e abrir de novo voltou ao começo: o navegador dele não guardava os dados. A correção tinha sido feita como 0.17.2 em outra branch e nunca entrou na versão principal; agora entrou.
+- **Por quê:** no modo local, se o navegador bloqueia ou apaga o armazenamento (aba anônima, navegador de dentro do WhatsApp/Instagram, cookies bloqueados), a gravação falhava em silêncio e a tela mostrava sucesso.
+- **Agora:** ao abrir, o Kora testa se o navegador guarda dados. Se não guarda, mostra no questionário e no Início "Este navegador não está guardando o Kora" e explica onde abrir (app do Claude com a conta, ou Safari/Chrome). Perfil ou treino que não foi gravado mostra erro, nunca sucesso.
+- **No questionário**, quem está sem conta vê que os dados ficam só naquele navegador e como salvar na conta.
+- No modo local, o Kora pede ao navegador armazenamento persistente (menos chance de ele apagar os dados sozinho).
+
 ## 0.19.0 — 2026-12-27 · questionário que conhece melhor a pessoa
 - **Hoje × o que você quer:** o questionário pergunta quantos dias a pessoa se exercita hoje e quantos treinos de musculação faz. Salto de 3 dias ou mais vira um aviso para começar com menos e aumentar depois (convenção prática; o plano não muda sozinho).
 - **Volta gradual:** quem já treinou mas hoje quase não faz musculação começa com 2 semanas de esforço até 7, contadas do dia da resposta. Evidência nova `retorno` (Halonen 2024, conferida no PubMed): depois de 10 semanas parado, força e músculo voltaram rápido.
