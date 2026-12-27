@@ -638,5 +638,18 @@
       "Pancar et al., 2026 — Scientific Reports — doi:10.1038/s41598-026-40612-5",
       "Rogerson et al., 2024 — Sports Medicine Open — doi:10.1186/s40798-024-00691-y"
     ]
+  },
+  {
+    "id": "retorno",
+    "tema": "Voltar depois de uma pausa",
+    "regra": "Quem parou 10 semanas perdeu um pouco de força e músculo, recuperou rápido ao voltar e terminou igual a quem não parou. As 2 primeiras semanas mais leves são convenção prática.",
+    "usadoEm": [
+      "volta gradual"
+    ],
+    "tipo": "ensaio clínico + convenção prática",
+    "forca": "baixa",
+    "fontes": [
+      "Halonen et al., 2024 — Scandinavian Journal of Medicine & Science in Sports — doi:10.1111/sms.14739"
+    ]
   }
 ]

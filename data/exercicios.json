@@ -130,7 +130,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Pé de trás apoiado no banco, pé da frente longe o bastante para o joelho não passar muito da ponta do pé. Desça na vertical até a coxa da frente ficar paralela ao chão."
+    "dica": "Pé de trás apoiado no banco, pé da frente longe o bastante para o joelho não passar muito da ponta do pé. Desça na vertical até a coxa da frente ficar paralela ao chão.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "squat/leg-press-horizontal",
@@ -157,7 +160,10 @@
     "idExterno": "Dumbbell_Lunges",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Dê um passo amplo e desça até o joelho de trás quase tocar o chão, tronco ereto. Empurre com o pé da frente para voltar."
+    "dica": "Dê um passo amplo e desça até o joelho de trás quase tocar o chão, tronco ereto. Empurre com o pé da frente para voltar.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "squat/agachamento-goblet-com-halter",
@@ -170,7 +176,10 @@
       "joelho": 4
     },
     "fonte": "curado",
-    "dica": "Segure o peso junto ao peito, cotovelos para dentro. Desça entre as pernas com o tronco ereto e suba empurrando o chão."
+    "dica": "Segure o peso junto ao peito, cotovelos para dentro. Desça entre as pernas com o tronco ereto e suba empurrando o chão.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "squat/agachamento-com-halteres",
@@ -184,7 +193,10 @@
     "idExterno": "Dumbbell_Squat",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Pés na largura dos ombros, pontas um pouco para fora. Desça com o tronco firme até onde mantém a coluna neutra, joelhos na direção dos pés, e suba empurrando o chão."
+    "dica": "Pés na largura dos ombros, pontas um pouco para fora. Desça com o tronco firme até onde mantém a coluna neutra, joelhos na direção dos pés, e suba empurrando o chão.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "squat/agachamento-com-pausa-halteres",
@@ -195,7 +207,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Pés na largura dos ombros, pontas um pouco para fora. Desça com o tronco firme até onde mantém a coluna neutra, joelhos na direção dos pés, e suba empurrando o chão. Segure 1–2 s na posição mais difícil, sem relaxar."
+    "dica": "Pés na largura dos ombros, pontas um pouco para fora. Desça com o tronco firme até onde mantém a coluna neutra, joelhos na direção dos pés, e suba empurrando o chão. Segure 1–2 s na posição mais difícil, sem relaxar.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "squat/step-up-com-halteres",
@@ -209,7 +224,10 @@
     "idExterno": "Dumbbell_Step_Ups",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Pé inteiro sobre o banco ou degrau; suba empurrando com a perna de cima, sem impulso da de baixo, e desça devagar."
+    "dica": "Pé inteiro sobre o banco ou degrau; suba empurrando com a perna de cima, sem impulso da de baixo, e desça devagar.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "squat/agachamento-com-elastico",
@@ -223,7 +241,10 @@
     "idExterno": "Squats_-_With_Bands",
     "nivel": "iniciante",
     "equipamento": "elástico",
-    "dica": "Pés na largura dos ombros, pontas um pouco para fora. Desça com o tronco firme até onde mantém a coluna neutra, joelhos na direção dos pés, e suba empurrando o chão. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Pés na largura dos ombros, pontas um pouco para fora. Desça com o tronco firme até onde mantém a coluna neutra, joelhos na direção dos pés, e suba empurrando o chão. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "squat/leg-press-45-amplitude-confortavel",
@@ -296,7 +317,10 @@
     "idExterno": "Stiff-Legged_Dumbbell_Deadlift",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Joelhos levemente dobrados e fixos; empurre o quadril para trás levando o peso rente às pernas, coluna neutra. Desça até sentir o posterior alongar e volte com o quadril."
+    "dica": "Joelhos levemente dobrados e fixos; empurre o quadril para trás levando o peso rente às pernas, coluna neutra. Desça até sentir o posterior alongar e volte com o quadril.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "hinge/levantamento-terra-convencional",
@@ -349,7 +373,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Joelhos levemente dobrados e fixos; empurre o quadril para trás levando o peso rente às pernas, coluna neutra. Desça até sentir o posterior alongar e volte com o quadril. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Joelhos levemente dobrados e fixos; empurre o quadril para trás levando o peso rente às pernas, coluna neutra. Desça até sentir o posterior alongar e volte com o quadril. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "hinge/pull-through-no-cabo",
@@ -410,7 +437,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Peso nas costas (ou elástico), joelhos levemente dobrados; incline o tronco à frente empurrando o quadril para trás, coluna neutra, até sentir o posterior. Volte com o quadril."
+    "dica": "Peso nas costas (ou elástico), joelhos levemente dobrados; incline o tronco à frente empurrando o quadril para trás, coluna neutra, até sentir o posterior. Volte com o quadril.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "hinge/levantamento-terra-com-halteres",
@@ -421,7 +451,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Pés sob a barra, coluna neutra e peito aberto; empurre o chão com as pernas e estenda o quadril ao mesmo tempo, mantendo o peso rente ao corpo. Desça pelo mesmo caminho."
+    "dica": "Pés sob a barra, coluna neutra e peito aberto; empurre o chão com as pernas e estenda o quadril ao mesmo tempo, mantendo o peso rente ao corpo. Desça pelo mesmo caminho.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "hinge/ponte-de-gluteo-com-halter",
@@ -434,7 +467,10 @@
       "lombar": 4
     },
     "fonte": "curado",
-    "dica": "Costas (ou ombros) apoiadas, pés firmes no chão; empurre com os calcanhares e suba o quadril até alinhar com joelhos e ombros, apertando o glúteo 1 s em cima. Queixo recolhido."
+    "dica": "Costas (ou ombros) apoiadas, pés firmes no chão; empurre com os calcanhares e suba o quadril até alinhar com joelhos e ombros, apertando o glúteo 1 s em cima. Queixo recolhido.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "hinge/pull-through-com-elastico",
@@ -447,7 +483,10 @@
       "lombar": 5
     },
     "fonte": "curado",
-    "dica": "De costas para o cabo ou elástico, peso entre as pernas; empurre o quadril para trás e projete-o à frente apertando o glúteo, braços só seguram. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "De costas para o cabo ou elástico, peso entre as pernas; empurre o quadril para trás e projete-o à frente apertando o glúteo, braços só seguram. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "hinge/elevacao-pelvica-com-barra",
@@ -585,7 +624,8 @@
     "idExterno": "Pushups",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre."
+    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre.",
+    "precisa": []
   },
   {
     "id": "hpush/mergulho-em-paralelas",
@@ -624,7 +664,10 @@
       "ombro": 4
     },
     "fonte": "curado",
-    "dica": "Escápulas juntas e para baixo, pés firmes e leve arco natural. Desça controlado até perto do peito, cotovelos a cerca de 45° do tronco, e empurre."
+    "dica": "Escápulas juntas e para baixo, pés firmes e leve arco natural. Desça controlado até perto do peito, cotovelos a cerca de 45° do tronco, e empurre.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "hpush/flexao-inclinada",
@@ -637,7 +680,8 @@
       "ombro": 5
     },
     "fonte": "curado",
-    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre."
+    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre.",
+    "precisa": []
   },
   {
     "id": "hpush/flexao-com-pausa",
@@ -648,7 +692,8 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre. Segure 1–2 s na posição mais difícil, sem relaxar."
+    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre. Segure 1–2 s na posição mais difícil, sem relaxar.",
+    "precisa": []
   },
   {
     "id": "hpush/flexao-com-elastico",
@@ -659,7 +704,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "hpush/flexao-fechada",
@@ -670,7 +718,8 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Mãos mais próximas que a largura dos ombros e cotovelos rentes ao corpo; corpo reto, desça até o peito quase tocar o chão e empurre. Foca no tríceps."
+    "dica": "Mãos mais próximas que a largura dos ombros e cotovelos rentes ao corpo; corpo reto, desça até o peito quase tocar o chão e empurre. Foca no tríceps.",
+    "precisa": []
   },
   {
     "id": "hpush/supino-com-halteres-pegada-neutra",
@@ -700,7 +749,11 @@
     "idExterno": "Incline_Dumbbell_Press",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Escápulas juntas e para baixo, pés firmes e leve arco natural. Desça controlado até perto do peito, cotovelos a cerca de 45° do tronco, e empurre."
+    "dica": "Escápulas juntas e para baixo, pés firmes e leve arco natural. Desça controlado até perto do peito, cotovelos a cerca de 45° do tronco, e empurre.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "incline/supino-inclinado-maquina",
@@ -759,7 +812,11 @@
     "idExterno": "Incline_Dumbbell_Flyes",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Cotovelos levemente dobrados e fixos; abra os braços até sentir o peito alongar e feche como num abraço, sem bater as mãos."
+    "dica": "Cotovelos levemente dobrados e fixos; abra os braços até sentir o peito alongar e feche como num abraço, sem bater as mãos.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "incline/crossover-baixo-alto",
@@ -789,7 +846,8 @@
       "ombro": 2
     },
     "fonte": "curado",
-    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre."
+    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre.",
+    "precisa": []
   },
   {
     "id": "incline/flexao-com-pes-elevados",
@@ -803,7 +861,8 @@
     "idExterno": "Push-Ups_With_Feet_Elevated",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre."
+    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre.",
+    "precisa": []
   },
   {
     "id": "vpush/desenvolvimento-com-halteres-sentado",
@@ -881,7 +940,10 @@
     "idExterno": "Arnold_Dumbbell_Press",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Comece com os halteres na frente do rosto e palmas para você; ao subir, gire as palmas para a frente. Desça invertendo o giro."
+    "dica": "Comece com os halteres na frente do rosto e palmas para você; ao subir, gire as palmas para a frente. Desça invertendo o giro.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "vpush/landmine-press",
@@ -910,7 +972,10 @@
     "idExterno": "Dumbbell_One-Arm_Shoulder_Press",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "vpush/desenvolvimento-com-halteres",
@@ -921,7 +986,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo."
+    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "vpush/flexao-pike",
@@ -932,7 +1000,8 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Quadril alto, formando um V invertido; dobre os cotovelos levando a cabeça em direção ao chão entre as mãos e empurre de volta. Trabalha os ombros."
+    "dica": "Quadril alto, formando um V invertido; dobre os cotovelos levando a cabeça em direção ao chão entre as mãos e empurre de volta. Trabalha os ombros.",
+    "precisa": []
   },
   {
     "id": "vpush/desenvolvimento-com-elastico",
@@ -946,7 +1015,10 @@
     "idExterno": "Shoulder_Press_-_With_Bands",
     "nivel": "iniciante",
     "equipamento": "elástico",
-    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "vpush/desenvolvimento-maquina-amplitude-parcial",
@@ -1054,7 +1126,10 @@
     "idExterno": "One-Arm_Dumbbell_Row",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "hpull/remada-cavalinho-t-bar",
@@ -1127,7 +1202,10 @@
     "idExterno": "Bent_Over_Two-Dumbbell_Row",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura."
+    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "hpull/remada-apoiada-com-halteres",
@@ -1143,7 +1221,11 @@
     "idExterno": "Dumbbell_Incline_Row",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura."
+    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "hpull/remada-com-elastico",
@@ -1156,7 +1238,10 @@
       "lombar": 5
     },
     "fonte": "curado",
-    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "hpull/remada-invertida-na-mesa",
@@ -1169,7 +1254,8 @@
       "lombar": 6
     },
     "fonte": "curado",
-    "dica": "Deitado sob a barra ou mesa, corpo reto; puxe o peito em direção à barra juntando as escápulas e desça devagar. Quanto mais horizontal o corpo, mais difícil."
+    "dica": "Deitado sob a barra ou mesa, corpo reto; puxe o peito em direção à barra juntando as escápulas e desça devagar. Quanto mais horizontal o corpo, mais difícil.",
+    "precisa": []
   },
   {
     "id": "vpull/puxada-alta",
@@ -1301,7 +1387,11 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Pendure-se com os ombros ativos (puxados para baixo); suba levando o peito em direção à barra, cotovelos para baixo, e desça até estender os braços. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Pendure-se com os ombros ativos (puxados para baixo); suba levando o peito em direção à barra, cotovelos para baixo, e desça até estender os braços. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico",
+      "barrafixa"
+    ]
   },
   {
     "id": "vpull/pullover-com-halter",
@@ -1312,7 +1402,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Deitado, halter acima do peito com os cotovelos levemente dobrados; leve o peso para trás da cabeça até sentir alongar e volte em arco."
+    "dica": "Deitado, halter acima do peito com os cotovelos levemente dobrados; leve o peso para trás da cabeça até sentir alongar e volte em arco.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "vpull/puxada-com-elastico",
@@ -1323,7 +1416,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Peito para cima e leve inclinação para trás; puxe a barra até a parte de cima do peito levando os cotovelos para baixo e para trás. Volte até estender os braços. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Peito para cima e leve inclinação para trás; puxe a barra até a parte de cima do peito levando os cotovelos para baixo e para trás. Volte até estender os braços. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "vpull/barra-fixa-negativa",
@@ -1334,7 +1430,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Suba com ajuda (pule ou use um banco) e desça o mais devagar possível, 3–5 s, até estender os braços. É o caminho para a primeira barra."
+    "dica": "Suba com ajuda (pule ou use um banco) e desça o mais devagar possível, 3–5 s, até estender os braços. É o caminho para a primeira barra.",
+    "precisa": [
+      "barrafixa"
+    ]
   },
   {
     "id": "quad/cadeira-extensora",
@@ -1365,7 +1464,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Dê um passo amplo e desça até o joelho de trás quase tocar o chão, tronco ereto. Empurre com o pé da frente para voltar."
+    "dica": "Dê um passo amplo e desça até o joelho de trás quase tocar o chão, tronco ereto. Empurre com o pé da frente para voltar.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "quad/leg-press-unilateral",
@@ -1392,7 +1494,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Pé de trás apoiado no banco, pé da frente longe o bastante para o joelho não passar muito da ponta do pé. Desça na vertical até a coxa da frente ficar paralela ao chão."
+    "dica": "Pé de trás apoiado no banco, pé da frente longe o bastante para o joelho não passar muito da ponta do pé. Desça na vertical até a coxa da frente ficar paralela ao chão.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "quad/passada-caminhando",
@@ -1405,7 +1510,8 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Dê um passo amplo e desça até o joelho de trás quase tocar o chão, tronco ereto. Empurre com o pé da frente para voltar."
+    "dica": "Dê um passo amplo e desça até o joelho de trás quase tocar o chão, tronco ereto. Empurre com o pé da frente para voltar.",
+    "precisa": []
   },
   {
     "id": "quad/step-up-com-halteres",
@@ -1432,7 +1538,8 @@
     "idExterno": "Weighted_Sissy_Squat",
     "nivel": "avancado",
     "equipamento": "barra",
-    "dica": "Segure-se em um apoio, incline o corpo para trás e leve os joelhos à frente, descendo devagar. Exercício intenso para o quadríceps: comece só com o peso do corpo."
+    "dica": "Segure-se em um apoio, incline o corpo para trás e leve os joelhos à frente, descendo devagar. Exercício intenso para o quadríceps: comece só com o peso do corpo.",
+    "precisa": []
   },
   {
     "id": "quad/hack-unilateral",
@@ -1454,7 +1561,8 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Pé inteiro sobre o banco ou degrau; suba empurrando com a perna de cima, sem impulso da de baixo, e desça devagar."
+    "dica": "Pé inteiro sobre o banco ou degrau; suba empurrando com a perna de cima, sem impulso da de baixo, e desça devagar.",
+    "precisa": []
   },
   {
     "id": "quad/afundo-reverso",
@@ -1470,7 +1578,8 @@
     "idExterno": "Dumbbell_Rear_Lunge",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Dê um passo amplo e desça até o joelho de trás quase tocar o chão, tronco ereto. Empurre com o pé da frente para voltar."
+    "dica": "Dê um passo amplo e desça até o joelho de trás quase tocar o chão, tronco ereto. Empurre com o pé da frente para voltar.",
+    "precisa": []
   },
   {
     "id": "quad/cadeira-extensora-amplitude-parcial",
@@ -1570,7 +1679,8 @@
     "idExterno": "Natural_Glute_Ham_Raise",
     "nivel": "intermediario",
     "equipamento": "peso do corpo",
-    "dica": "Ajoelhado, com os calcanhares presos, desça o tronco à frente o mais devagar possível, freando com o posterior. Apoie as mãos no chão e empurre para voltar."
+    "dica": "Ajoelhado, com os calcanhares presos, desça o tronco à frente o mais devagar possível, freando com o posterior. Apoie as mãos no chão e empurre para voltar.",
+    "precisa": []
   },
   {
     "id": "ham/glute-ham-raise",
@@ -1610,7 +1720,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Joelhos levemente dobrados e fixos; empurre o quadril para trás levando o peso rente às pernas, coluna neutra. Desça até sentir o posterior alongar e volte com o quadril. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Joelhos levemente dobrados e fixos; empurre o quadril para trás levando o peso rente às pernas, coluna neutra. Desça até sentir o posterior alongar e volte com o quadril. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "ham/ponte-com-pes-elevados",
@@ -1621,7 +1734,8 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Deitado, calcanhares sobre o banco; empurre com os calcanhares e suba o quadril até alinhar com joelhos e ombros."
+    "dica": "Deitado, calcanhares sobre o banco; empurre com os calcanhares e suba o quadril até alinhar com joelhos e ombros.",
+    "precisa": []
   },
   {
     "id": "ham/flexora-com-elastico",
@@ -1632,7 +1746,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Ajuste a máquina para o joelho ficar alinhado ao eixo. Dobre os joelhos trazendo o rolo até o glúteo, sem tirar o quadril do banco, e volte devagar. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Ajuste a máquina para o joelho ficar alinhado ao eixo. Dobre os joelhos trazendo o rolo até o glúteo, sem tirar o quadril do banco, e volte devagar. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "ham/flexora-deslizando-toalha",
@@ -1643,7 +1760,8 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Deitado de costas, quadril elevado e pés sobre uma toalha num piso liso; puxe os calcanhares em direção ao glúteo sem baixar o quadril."
+    "dica": "Deitado de costas, quadril elevado e pés sobre uma toalha num piso liso; puxe os calcanhares em direção ao glúteo sem baixar o quadril.",
+    "precisa": []
   },
   {
     "id": "glute/elevacao-pelvica-com-barra",
@@ -1739,7 +1857,8 @@
     "idExterno": "Single_Leg_Glute_Bridge",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Costas (ou ombros) apoiadas, pés firmes no chão; empurre com os calcanhares e suba o quadril até alinhar com joelhos e ombros, apertando o glúteo 1 s em cima. Queixo recolhido. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Costas (ou ombros) apoiadas, pés firmes no chão; empurre com os calcanhares e suba o quadril até alinhar com joelhos e ombros, apertando o glúteo 1 s em cima. Queixo recolhido. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": []
   },
   {
     "id": "glute/abducao-no-cabo",
@@ -1761,7 +1880,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Costas (ou ombros) apoiadas, pés firmes no chão; empurre com os calcanhares e suba o quadril até alinhar com joelhos e ombros, apertando o glúteo 1 s em cima. Queixo recolhido."
+    "dica": "Costas (ou ombros) apoiadas, pés firmes no chão; empurre com os calcanhares e suba o quadril até alinhar com joelhos e ombros, apertando o glúteo 1 s em cima. Queixo recolhido.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "glute/abducao-com-elastico",
@@ -1772,7 +1894,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Afaste as pernas para os lados de forma controlada, segure 1 s e volte devagar, sem deixar o peso bater. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Afaste as pernas para os lados de forma controlada, segure 1 s e volte devagar, sem deixar o peso bater. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "glute/coice-com-elastico",
@@ -1783,7 +1908,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Tronco firme e quadril parado; leve a perna para trás estendendo o quadril e apertando o glúteo, sem arquear a lombar. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Tronco firme e quadril parado; leve a perna para trás estendendo o quadril e apertando o glúteo, sem arquear a lombar. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "glute/elevacao-pelvica-unilateral",
@@ -1794,7 +1922,8 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Costas (ou ombros) apoiadas, pés firmes no chão; empurre com os calcanhares e suba o quadril até alinhar com joelhos e ombros, apertando o glúteo 1 s em cima. Queixo recolhido. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Costas (ou ombros) apoiadas, pés firmes no chão; empurre com os calcanhares e suba o quadril até alinhar com joelhos e ombros, apertando o glúteo 1 s em cima. Queixo recolhido. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": []
   },
   {
     "id": "lateral/elevacao-lateral-com-halteres",
@@ -1810,7 +1939,10 @@
     "sinonimos": [
       "elevação lateral"
     ],
-    "dica": "Suba os braços para os lados até a altura dos ombros, cotovelos levemente dobrados e mãos na linha dos cotovelos, sem balançar o tronco. Desça devagar."
+    "dica": "Suba os braços para os lados até a altura dos ombros, cotovelos levemente dobrados e mãos na linha dos cotovelos, sem balançar o tronco. Desça devagar.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "lateral/elevacao-lateral-no-cabo",
@@ -1849,7 +1981,11 @@
     "idExterno": "One-Arm_Incline_Lateral_Raise",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Suba os braços para os lados até a altura dos ombros, cotovelos levemente dobrados e mãos na linha dos cotovelos, sem balançar o tronco. Desça devagar."
+    "dica": "Suba os braços para os lados até a altura dos ombros, cotovelos levemente dobrados e mãos na linha dos cotovelos, sem balançar o tronco. Desça devagar.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "lateral/elevacao-lateral-unilateral-no-cabo",
@@ -1886,7 +2022,10 @@
     "idExterno": "One-Arm_Side_Laterals",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Suba os braços para os lados até a altura dos ombros, cotovelos levemente dobrados e mãos na linha dos cotovelos, sem balançar o tronco. Desça devagar. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Suba os braços para os lados até a altura dos ombros, cotovelos levemente dobrados e mãos na linha dos cotovelos, sem balançar o tronco. Desça devagar. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "lateral/elevacao-lateral-com-elastico",
@@ -1900,7 +2039,10 @@
     "idExterno": "Lateral_Raise_-_With_Bands",
     "nivel": "iniciante",
     "equipamento": "elástico",
-    "dica": "Suba os braços para os lados até a altura dos ombros, cotovelos levemente dobrados e mãos na linha dos cotovelos, sem balançar o tronco. Desça devagar. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Suba os braços para os lados até a altura dos ombros, cotovelos levemente dobrados e mãos na linha dos cotovelos, sem balançar o tronco. Desça devagar. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "rear/face-pull",
@@ -1983,7 +2125,10 @@
     "idExterno": "Reverse_Flyes",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Abra os braços para os lados e para trás com os cotovelos levemente dobrados, juntando as escápulas no fim, sem subir os ombros. Volte devagar."
+    "dica": "Abra os braços para os lados e para trás com os cotovelos levemente dobrados, juntando as escápulas no fim, sem subir os ombros. Volte devagar.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "rear/face-pull-com-elastico",
@@ -1994,7 +2139,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Puxe em direção ao rosto com os cotovelos altos, abrindo as mãos para os lados no final (rotação externa). Ombros longe das orelhas. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Puxe em direção ao rosto com os cotovelos altos, abrindo as mãos para os lados no final (rotação externa). Ombros longe das orelhas. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "rear/y-raise-com-halteres",
@@ -2005,7 +2153,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Peito apoiado num banco inclinado; eleve os braços em forma de Y com os polegares para cima, até a linha do corpo. Carga leve."
+    "dica": "Peito apoiado num banco inclinado; eleve os braços em forma de Y com os polegares para cima, até a linha do corpo. Carga leve.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "rear/crucifixo-inverso-deitado-no-banco",
@@ -2019,7 +2170,11 @@
     "idExterno": "Dumbbell_Lying_Rear_Lateral_Raise",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Abra os braços para os lados e para trás com os cotovelos levemente dobrados, juntando as escápulas no fim, sem subir os ombros. Volte devagar."
+    "dica": "Abra os braços para os lados e para trás com os cotovelos levemente dobrados, juntando as escápulas no fim, sem subir os ombros. Volte devagar.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "chest/crucifixo-no-cabo",
@@ -2065,7 +2220,10 @@
     "idExterno": "Dumbbell_Flyes",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Cotovelos levemente dobrados e fixos; abra os braços até sentir o peito alongar e feche como num abraço, sem bater as mãos."
+    "dica": "Cotovelos levemente dobrados e fixos; abra os braços até sentir o peito alongar e feche como num abraço, sem bater as mãos.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "chest/crossover-alto-baixo",
@@ -2116,7 +2274,8 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre."
+    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre.",
+    "precisa": []
   },
   {
     "id": "chest/flexao-com-pausa",
@@ -2127,7 +2286,8 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre. Segure 1–2 s na posição mais difícil, sem relaxar."
+    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre. Segure 1–2 s na posição mais difícil, sem relaxar.",
+    "precisa": []
   },
   {
     "id": "chest/crucifixo-com-elastico",
@@ -2138,7 +2298,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Cotovelos levemente dobrados e fixos; abra os braços até sentir o peito alongar e feche como num abraço, sem bater as mãos. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Cotovelos levemente dobrados e fixos; abra os braços até sentir o peito alongar e feche como num abraço, sem bater as mãos. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "biceps/rosca-direta",
@@ -2166,7 +2329,10 @@
     "idExterno": "Dumbbell_Alternate_Bicep_Curl",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Cotovelos colados ao corpo e tronco parado; suba o peso dobrando só os cotovelos e desça devagar até quase estender os braços. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Cotovelos colados ao corpo e tronco parado; suba o peso dobrando só os cotovelos e desça devagar até quase estender os braços. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "biceps/rosca-no-cabo",
@@ -2194,7 +2360,10 @@
     "idExterno": "Hammer_Curls",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Pegada neutra (palmas uma de frente para a outra), cotovelos colados ao corpo; suba sem balançar o tronco e desça devagar."
+    "dica": "Pegada neutra (palmas uma de frente para a outra), cotovelos colados ao corpo; suba sem balançar o tronco e desça devagar.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "biceps/rosca-scott",
@@ -2224,7 +2393,11 @@
     "idExterno": "Incline_Dumbbell_Curl",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Deitado no banco inclinado com os braços pendurados atrás do tronco; suba sem levar os cotovelos à frente e desça até estender. Alonga bem o bíceps."
+    "dica": "Deitado no banco inclinado com os braços pendurados atrás do tronco; suba sem levar os cotovelos à frente e desça até estender. Alonga bem o bíceps.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "biceps/rosca-concentrada",
@@ -2240,7 +2413,10 @@
     "idExterno": "Concentration_Curls",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Sentado, cotovelo apoiado na parte interna da coxa; suba o halter girando a palma para cima e desça até estender o braço."
+    "dica": "Sentado, cotovelo apoiado na parte interna da coxa; suba o halter girando a palma para cima e desça até estender o braço.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "biceps/rosca-na-maquina",
@@ -2279,7 +2455,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Cotovelos colados ao corpo e tronco parado; suba o peso dobrando só os cotovelos e desça devagar até quase estender os braços. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Cotovelos colados ao corpo e tronco parado; suba o peso dobrando só os cotovelos e desça devagar até quase estender os braços. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "triceps/triceps-no-cabo",
@@ -2316,7 +2495,10 @@
     "idExterno": "Standing_Dumbbell_Triceps_Extension",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Peso acima da cabeça, cotovelos apontando para cima e perto da cabeça; desça o peso atrás da cabeça e estenda os braços de volta."
+    "dica": "Peso acima da cabeça, cotovelos apontando para cima e perto da cabeça; desça o peso atrás da cabeça e estenda os braços de volta.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "triceps/triceps-testa",
@@ -2439,7 +2621,8 @@
     "idExterno": "Bench_Dips",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Mãos no banco atrás do corpo, dedos para a frente; desça dobrando os cotovelos para trás até cerca de 90° e empurre. Pernas dobradas é mais fácil, estendidas mais difícil."
+    "dica": "Mãos no banco atrás do corpo, dedos para a frente; desça dobrando os cotovelos para trás até cerca de 90° e empurre. Pernas dobradas é mais fácil, estendidas mais difícil.",
+    "precisa": []
   },
   {
     "id": "triceps/flexao-fechada",
@@ -2452,7 +2635,8 @@
       "ombro": 3
     },
     "fonte": "curado",
-    "dica": "Mãos mais próximas que a largura dos ombros e cotovelos rentes ao corpo; corpo reto, desça até o peito quase tocar o chão e empurre. Foca no tríceps."
+    "dica": "Mãos mais próximas que a largura dos ombros e cotovelos rentes ao corpo; corpo reto, desça até o peito quase tocar o chão e empurre. Foca no tríceps.",
+    "precisa": []
   },
   {
     "id": "triceps/triceps-coice-com-halter",
@@ -2468,7 +2652,10 @@
     "idExterno": "Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Tronco inclinado à frente, braço colado ao corpo com o cotovelo alto; estenda o cotovelo levando o peso para trás e volte devagar."
+    "dica": "Tronco inclinado à frente, braço colado ao corpo com o cotovelo alto; estenda o cotovelo levando o peso para trás e volte devagar.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "triceps/triceps-com-elastico",
@@ -2481,7 +2668,10 @@
       "ombro": 4
     },
     "fonte": "curado",
-    "dica": "Cotovelos colados ao corpo e ombros parados; estenda os cotovelos até os braços ficarem retos e volte até cerca de 90°, sem deixar os cotovelos subirem. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Cotovelos colados ao corpo e ombros parados; estenda os cotovelos até os braços ficarem retos e volte até cerca de 90°, sem deixar os cotovelos subirem. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "calves/panturrilha-em-pe",
@@ -2579,7 +2769,8 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Ponta dos pés na borda do apoio; desça os calcanhares até alongar bem, pausa de 1 s, e suba o mais alto possível. Joelhos estendidos e sem quicar. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Ponta dos pés na borda do apoio; desça os calcanhares até alongar bem, pausa de 1 s, e suba o mais alto possível. Joelhos estendidos e sem quicar. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": []
   },
   {
     "id": "calves/panturrilha-no-degrau",
@@ -2590,7 +2781,8 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Ponta dos pés na borda do apoio; desça os calcanhares até alongar bem, pausa de 1 s, e suba o mais alto possível. Joelhos estendidos e sem quicar."
+    "dica": "Ponta dos pés na borda do apoio; desça os calcanhares até alongar bem, pausa de 1 s, e suba o mais alto possível. Joelhos estendidos e sem quicar.",
+    "precisa": []
   },
   {
     "id": "calves/panturrilha-sentado-com-halter",
@@ -2601,7 +2793,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Joelhos dobrados sob o apoio; desça os calcanhares até alongar bem e suba na ponta dos pés, segurando 1 s em cima. Sem quicar."
+    "dica": "Joelhos dobrados sob o apoio; desça os calcanhares até alongar bem e suba na ponta dos pés, segurando 1 s em cima. Sem quicar.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "calves/panturrilha-com-halteres",
@@ -2615,7 +2810,10 @@
     "idExterno": "Standing_Dumbbell_Calf_Raise",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Ponta dos pés na borda do apoio; desça os calcanhares até alongar bem, pausa de 1 s, e suba o mais alto possível. Joelhos estendidos e sem quicar."
+    "dica": "Ponta dos pés na borda do apoio; desça os calcanhares até alongar bem, pausa de 1 s, e suba o mais alto possível. Joelhos estendidos e sem quicar.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "core/abdominal-no-cabo",
@@ -2650,7 +2848,8 @@
     "idExterno": "Dead_Bug",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Deitado de costas, braços e joelhos para cima; estenda braço e perna opostos devagar mantendo a lombar colada no chão. Alterne os lados."
+    "dica": "Deitado de costas, braços e joelhos para cima; estenda braço e perna opostos devagar mantendo a lombar colada no chão. Alterne os lados.",
+    "precisa": []
   },
   {
     "id": "core/elevacao-de-joelhos",
@@ -2718,7 +2917,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Abdômen firme e quadril encaixado; role à frente só até onde mantém a lombar sem arquear e volte puxando com o abdômen."
+    "dica": "Abdômen firme e quadril encaixado; role à frente só até onde mantém a lombar sem arquear e volte puxando com o abdômen.",
+    "precisa": [
+      "roda"
+    ]
   },
   {
     "id": "core/abdominal-reverso",
@@ -2734,7 +2936,8 @@
     "idExterno": "Reverse_Crunch",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Deitado, joelhos dobrados; tire o quadril do chão enrolando a pelve em direção ao peito e desça devagar, sem impulso das pernas."
+    "dica": "Deitado, joelhos dobrados; tire o quadril do chão enrolando a pelve em direção ao peito e desça devagar, sem impulso das pernas.",
+    "precisa": []
   },
   {
     "id": "core/prancha-com-carga-seg",
@@ -2756,7 +2959,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "De lado para o cabo ou elástico, pegada no peito; estique os braços à frente e segure 2 s sem deixar o tronco girar. Quadril parado; faça os dois lados. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "De lado para o cabo ou elástico, pegada no peito; estique os braços à frente e segure 2 s sem deixar o tronco girar. Quadril parado; faça os dois lados. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "core/abdominal-crunch",
@@ -2770,7 +2976,8 @@
     "idExterno": "Crunches",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Enrole o tronco aproximando as costelas do quadril, sem puxar o pescoço; solte o ar ao subir e desça devagar sem relaxar o abdômen."
+    "dica": "Enrole o tronco aproximando as costelas do quadril, sem puxar o pescoço; solte o ar ao subir e desça devagar sem relaxar o abdômen.",
+    "precisa": []
   },
   {
     "id": "core/bird-dog",
@@ -2783,7 +2990,8 @@
       "lombar": 2
     },
     "fonte": "curado",
-    "dica": "Em quatro apoios, estenda braço e perna opostos até a linha do corpo, sem girar o quadril; segure 1–2 s e alterne."
+    "dica": "Em quatro apoios, estenda braço e perna opostos até a linha do corpo, sem girar o quadril; segure 1–2 s e alterne.",
+    "precisa": []
   },
   {
     "id": "core/pallof-press",
@@ -2976,7 +3184,8 @@
       "copenhagen",
       "prancha lateral de adutor"
     ],
-    "dica": "De lado, com a perna de cima apoiada no banco e o quadril elevado. Comece com o joelho apoiado (mais fácil) e evolua para o pé."
+    "dica": "De lado, com a perna de cima apoiada no banco e o quadril elevado. Comece com o joelho apoiado (mais fácil) e evolua para o pé.",
+    "precisa": []
   },
   {
     "id": "adductor/aducao-com-elastico",
@@ -2988,7 +3197,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Feche as pernas puxando com a parte interna da coxa, de forma controlada, e volte devagar sem tranco. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Feche as pernas puxando com a parte interna da coxa, de forma controlada, e volte devagar sem tranco. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "adductor/aducao-deitado-de-lado",
@@ -3001,7 +3213,8 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "Feche as pernas puxando com a parte interna da coxa, de forma controlada, e volte devagar sem tranco."
+    "dica": "Feche as pernas puxando com a parte interna da coxa, de forma controlada, e volte devagar sem tranco.",
+    "precisa": []
   },
   {
     "id": "adductor/agachamento-sumo-com-halter",
@@ -3017,7 +3230,10 @@
     "sinonimos": [
       "agachamento sumô"
     ],
-    "dica": "Pés bem afastados e pontas viradas para fora; desça com o tronco ereto, joelhos na direção dos pés, e suba apertando o glúteo."
+    "dica": "Pés bem afastados e pontas viradas para fora; desça com o tronco ereto, joelhos na direção dos pés, e suba apertando o glúteo.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "biceps/rosca-martelo-alternada",
@@ -3033,7 +3249,10 @@
     "idExterno": "Alternate_Hammer_Curl",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Pegada neutra (palmas uma de frente para a outra), cotovelos colados ao corpo; suba sem balançar o tronco e desça devagar. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Pegada neutra (palmas uma de frente para a outra), cotovelos colados ao corpo; suba sem balançar o tronco e desça devagar. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "biceps/rosca-alternada-no-banco-inclinado",
@@ -3049,7 +3268,11 @@
     "idExterno": "Alternate_Incline_Dumbbell_Curl",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Deitado no banco inclinado com os braços pendurados atrás do tronco; suba sem levar os cotovelos à frente e desça até estender. Alonga bem o bíceps. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Deitado no banco inclinado com os braços pendurados atrás do tronco; suba sem levar os cotovelos à frente e desça até estender. Alonga bem o bíceps. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "hpush/supino-alternado-no-chao-com-halteres",
@@ -3064,7 +3287,10 @@
     "idExterno": "Alternating_Floor_Press",
     "nivel": "iniciante",
     "equipamento": "kettlebell",
-    "dica": "Escápulas juntas e para baixo, pés firmes e leve arco natural. Desça controlado até perto do peito, cotovelos a cerca de 45° do tronco, e empurre. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Escápulas juntas e para baixo, pés firmes e leve arco natural. Desça controlado até perto do peito, cotovelos a cerca de 45° do tronco, e empurre. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "vpush/desenvolvimento-alternado-com-kettlebell",
@@ -3079,7 +3305,10 @@
     "idExterno": "Alternating_Kettlebell_Press",
     "nivel": "intermediario",
     "equipamento": "kettlebell",
-    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro. Segure o kettlebell firme, com o punho reto."
+    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro. Segure o kettlebell firme, com o punho reto.",
+    "precisa": [
+      "kettlebell"
+    ]
   },
   {
     "id": "hpull/remada-alternada-com-kettlebell",
@@ -3094,7 +3323,10 @@
     "idExterno": "Alternating_Kettlebell_Row",
     "nivel": "intermediario",
     "equipamento": "kettlebell",
-    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro. Segure o kettlebell firme, com o punho reto."
+    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro. Segure o kettlebell firme, com o punho reto.",
+    "precisa": [
+      "kettlebell"
+    ]
   },
   {
     "id": "hpull/remada-renegada",
@@ -3109,7 +3341,10 @@
     "idExterno": "Alternating_Renegade_Row",
     "nivel": "avancado",
     "equipamento": "kettlebell",
-    "dica": "Posição de prancha com as mãos nos halteres; puxe um halter de cada vez até o quadril sem girar o tronco. Pés mais afastados dão mais equilíbrio."
+    "dica": "Posição de prancha com as mãos nos halteres; puxe um halter de cada vez até o quadril sem girar o tronco. Pés mais afastados dão mais equilíbrio.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "hinge/good-morning-com-elastico",
@@ -3124,7 +3359,10 @@
     "idExterno": "Band_Good_Morning",
     "nivel": "iniciante",
     "equipamento": "elástico",
-    "dica": "Peso nas costas (ou elástico), joelhos levemente dobrados; incline o tronco à frente empurrando o quadril para trás, coluna neutra, até sentir o posterior. Volte com o quadril. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Peso nas costas (ou elástico), joelhos levemente dobrados; incline o tronco à frente empurrando o quadril para trás, coluna neutra, até sentir o posterior. Volte com o quadril. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "core/rollout-com-barra-em-pe",
@@ -3320,7 +3558,11 @@
     "idExterno": "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Abra os braços para os lados e para trás com os cotovelos levemente dobrados, juntando as escápulas no fim, sem subir os ombros. Volte devagar."
+    "dica": "Abra os braços para os lados e para trás com os cotovelos levemente dobrados, juntando as escápulas no fim, sem subir os ombros. Volte devagar.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "rear/crucifixo-inverso-no-cabo-unilateral",
@@ -3366,7 +3608,10 @@
     "idExterno": "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura."
+    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "squat/agachamento-com-o-peso-do-corpo",
@@ -3382,7 +3627,8 @@
     "idExterno": "Bodyweight_Squat",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Pés na largura dos ombros, pontas um pouco para fora. Desça com o tronco firme até onde mantém a coluna neutra, joelhos na direção dos pés, e suba empurrando o chão."
+    "dica": "Pés na largura dos ombros, pontas um pouco para fora. Desça com o tronco firme até onde mantém a coluna neutra, joelhos na direção dos pés, e suba empurrando o chão.",
+    "precisa": []
   },
   {
     "id": "glute/ponte-de-gluteo",
@@ -3398,7 +3644,8 @@
     "idExterno": "Butt_Lift_Bridge",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Costas (ou ombros) apoiadas, pés firmes no chão; empurre com os calcanhares e suba o quadril até alinhar com joelhos e ombros, apertando o glúteo 1 s em cima. Queixo recolhido."
+    "dica": "Costas (ou ombros) apoiadas, pés firmes no chão; empurre com os calcanhares e suba o quadril até alinhar com joelhos e ombros, apertando o glúteo 1 s em cima. Queixo recolhido.",
+    "precisa": []
   },
   {
     "id": "hpush/supino-no-cabo",
@@ -3592,7 +3839,10 @@
     "idExterno": "Calf_Raises_-_With_Bands",
     "nivel": "iniciante",
     "equipamento": "elástico",
-    "dica": "Ponta dos pés na borda do apoio; desça os calcanhares até alongar bem, pausa de 1 s, e suba o mais alto possível. Joelhos estendidos e sem quicar. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Ponta dos pés na borda do apoio; desça os calcanhares até alongar bem, pausa de 1 s, e suba o mais alto possível. Joelhos estendidos e sem quicar. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "triceps/supino-fechado-com-halteres",
@@ -3608,7 +3858,10 @@
     "idExterno": "Close-Grip_Dumbbell_Press",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Mãos na largura dos ombros e cotovelos rentes ao corpo; desça até perto do peito e empurre, focando no tríceps."
+    "dica": "Mãos na largura dos ombros e cotovelos rentes ao corpo; desça até perto do peito e empurre, focando no tríceps.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "biceps/rosca-com-barra-w-pegada-fechada",
@@ -3669,7 +3922,8 @@
     "idExterno": "Cross-Body_Crunch",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Enrole o tronco levando o ombro em direção ao joelho oposto, sem puxar o pescoço com as mãos; desça devagar."
+    "dica": "Enrole o tronco levando o ombro em direção ao joelho oposto, sem puxar o pescoço com as mãos; desça devagar.",
+    "precisa": []
   },
   {
     "id": "biceps/rosca-martelo-cruzada",
@@ -3685,7 +3939,10 @@
     "idExterno": "Cross_Body_Hammer_Curl",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Pegada neutra (palmas uma de frente para a outra), cotovelos colados ao corpo; suba sem balançar o tronco e desça devagar."
+    "dica": "Pegada neutra (palmas uma de frente para a outra), cotovelos colados ao corpo; suba sem balançar o tronco e desça devagar.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "hpush/supino-declinado-com-barra",
@@ -3716,7 +3973,10 @@
     "idExterno": "Decline_Crunch",
     "nivel": "intermediario",
     "equipamento": "peso do corpo",
-    "dica": "Enrole o tronco aproximando as costelas do quadril, sem puxar o pescoço; solte o ar ao subir e desça devagar sem relaxar o abdômen."
+    "dica": "Enrole o tronco aproximando as costelas do quadril, sem puxar o pescoço; solte o ar ao subir e desça devagar sem relaxar o abdômen.",
+    "precisa": [
+      "banco"
+    ]
   },
   {
     "id": "hpush/supino-declinado-com-halteres",
@@ -3732,7 +3992,11 @@
     "idExterno": "Decline_Dumbbell_Bench_Press",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Escápulas juntas e para baixo, pés firmes e leve arco natural. Desça controlado até perto do peito, cotovelos a cerca de 45° do tronco, e empurre."
+    "dica": "Escápulas juntas e para baixo, pés firmes e leve arco natural. Desça controlado até perto do peito, cotovelos a cerca de 45° do tronco, e empurre.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "chest/crucifixo-declinado-com-halteres",
@@ -3748,7 +4012,11 @@
     "idExterno": "Decline_Dumbbell_Flyes",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Cotovelos levemente dobrados e fixos; abra os braços até sentir o peito alongar e feche como num abraço, sem bater as mãos."
+    "dica": "Cotovelos levemente dobrados e fixos; abra os braços até sentir o peito alongar e feche como num abraço, sem bater as mãos.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "core/abdominal-obliquo-declinado",
@@ -3764,7 +4032,10 @@
     "idExterno": "Decline_Oblique_Crunch",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Enrole o tronco levando o ombro em direção ao joelho oposto, sem puxar o pescoço com as mãos; desça devagar."
+    "dica": "Enrole o tronco levando o ombro em direção ao joelho oposto, sem puxar o pescoço com as mãos; desça devagar.",
+    "precisa": [
+      "banco"
+    ]
   },
   {
     "id": "core/abdominal-reverso-declinado",
@@ -3780,7 +4051,10 @@
     "idExterno": "Decline_Reverse_Crunch",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Deitado, joelhos dobrados; tire o quadril do chão enrolando a pelve em direção ao peito e desça devagar, sem impulso das pernas."
+    "dica": "Deitado, joelhos dobrados; tire o quadril do chão enrolando a pelve em direção ao peito e desça devagar, sem impulso das pernas.",
+    "precisa": [
+      "banco"
+    ]
   },
   {
     "id": "hpush/supino-declinado-no-smith",
@@ -3839,7 +4113,10 @@
     "idExterno": "Dumbbell_Bicep_Curl",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Cotovelos colados ao corpo e tronco parado; suba o peso dobrando só os cotovelos e desça devagar até quase estender os braços."
+    "dica": "Cotovelos colados ao corpo e tronco parado; suba o peso dobrando só os cotovelos e desça devagar até quase estender os braços.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "rear/crucifixo-inverso-unilateral-deitado",
@@ -3855,7 +4132,10 @@
     "idExterno": "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Abra os braços para os lados e para trás com os cotovelos levemente dobrados, juntando as escápulas no fim, sem subir os ombros. Volte devagar. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Abra os braços para os lados e para trás com os cotovelos levemente dobrados, juntando as escápulas no fim, sem subir os ombros. Volte devagar. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "triceps/triceps-frances-unilateral-com-halter",
@@ -3871,7 +4151,10 @@
     "idExterno": "Dumbbell_One-Arm_Triceps_Extension",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Peso acima da cabeça, cotovelos apontando para cima e perto da cabeça; desça o peso atrás da cabeça e estenda os braços de volta. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Peso acima da cabeça, cotovelos apontando para cima e perto da cabeça; desça o peso atrás da cabeça e estenda os braços de volta. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "biceps/rosca-deitado-de-brucos-no-banco-inclinado",
@@ -3887,7 +4170,11 @@
     "idExterno": "Dumbbell_Prone_Incline_Curl",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Deitado no banco inclinado com os braços pendurados atrás do tronco; suba sem levar os cotovelos à frente e desça até estender. Alonga bem o bíceps."
+    "dica": "Deitado no banco inclinado com os braços pendurados atrás do tronco; suba sem levar os cotovelos à frente e desça até estender. Alonga bem o bíceps.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "calves/panturrilha-sentado-unilateral-com-halter",
@@ -3903,7 +4190,10 @@
     "idExterno": "Dumbbell_Seated_One-Leg_Calf_Raise",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Joelhos dobrados sob o apoio; desça os calcanhares até alongar bem e suba na ponta dos pés, segurando 1 s em cima. Sem quicar. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Joelhos dobrados sob o apoio; desça os calcanhares até alongar bem e suba na ponta dos pés, segurando 1 s em cima. Sem quicar. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "squat/agachamento-com-halteres-ate-o-banco",
@@ -3921,7 +4211,10 @@
     "idExterno": "Dumbbell_Squat_To_A_Bench",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Desça controlado até encostar levemente no banco ou caixa, sem sentar e relaxar, e suba empurrando o chão."
+    "dica": "Desça controlado até encostar levemente no banco ou caixa, sem sentar e relaxar, e suba empurrando o chão.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "biceps/rosca-com-barra-w",
@@ -3997,7 +4290,10 @@
     "idExterno": "Flat_Bench_Lying_Leg_Raise",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Suba as pernas (ou joelhos) enrolando a pelve em direção ao peito, sem balançar o corpo, e desça devagar sem relaxar o abdômen."
+    "dica": "Suba as pernas (ou joelhos) enrolando a pelve em direção ao peito, sem balançar o corpo, e desça devagar sem relaxar o abdômen.",
+    "precisa": [
+      "banco"
+    ]
   },
   {
     "id": "squat/agachamento-frontal-com-kettlebells",
@@ -4012,7 +4308,10 @@
     "idExterno": "Front_Squats_With_Two_Kettlebells",
     "nivel": "intermediario",
     "equipamento": "kettlebell",
-    "dica": "Barra (ou peso) apoiada na frente dos ombros, cotovelos altos e tronco bem ereto. Desça entre as pernas e suba sem deixar o peito cair. Segure o kettlebell firme, com o punho reto."
+    "dica": "Barra (ou peso) apoiada na frente dos ombros, cotovelos altos e tronco bem ereto. Desça entre as pernas e suba sem deixar o peito cair. Segure o kettlebell firme, com o punho reto.",
+    "precisa": [
+      "kettlebell"
+    ]
   },
   {
     "id": "glute/coice-de-gluteo-quatro-apoios",
@@ -4028,7 +4327,8 @@
     "idExterno": "Glute_Kickback",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Tronco firme e quadril parado; leve a perna para trás estendendo o quadril e apertando o glúteo, sem arquear a lombar."
+    "dica": "Tronco firme e quadril parado; leve a perna para trás estendendo o quadril e apertando o glúteo, sem arquear a lombar.",
+    "precisa": []
   },
   {
     "id": "incline/supino-inclinado-pegada-neutra",
@@ -4046,7 +4346,11 @@
     "idExterno": "Hammer_Grip_Incline_DB_Bench_Press",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Escápulas juntas e para baixo, pés firmes e leve arco natural. Desça controlado até perto do peito, cotovelos a cerca de 45° do tronco, e empurre."
+    "dica": "Escápulas juntas e para baixo, pés firmes e leve arco natural. Desça controlado até perto do peito, cotovelos a cerca de 45° do tronco, e empurre.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "biceps/rosca-no-cabo-alto-biceps-no-crossover",
@@ -4076,7 +4380,10 @@
     "idExterno": "Hip_Extension_with_Bands",
     "nivel": "iniciante",
     "equipamento": "elástico",
-    "dica": "Tronco firme e quadril parado; leve a perna para trás estendendo o quadril e apertando o glúteo, sem arquear a lombar. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Tronco firme e quadril parado; leve a perna para trás estendendo o quadril e apertando o glúteo, sem arquear a lombar. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "incline/supino-inclinado-no-cabo",
@@ -4122,7 +4429,11 @@
     "idExterno": "Incline_Hammer_Curls",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Pegada neutra (palmas uma de frente para a outra), cotovelos colados ao corpo; suba sem balançar o tronco e desça devagar."
+    "dica": "Pegada neutra (palmas uma de frente para a outra), cotovelos colados ao corpo; suba sem balançar o tronco e desça devagar.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "incline/flexao-inclinada-maos-no-banco",
@@ -4140,7 +4451,8 @@
     "idExterno": "Incline_Push-Up",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre."
+    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre.",
+    "precisa": []
   },
   {
     "id": "core/abdominal-canivete",
@@ -4156,7 +4468,8 @@
     "idExterno": "Jackknife_Sit-Up",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Suba as pernas (ou joelhos) enrolando a pelve em direção ao peito, sem balançar o corpo, e desça devagar sem relaxar o abdômen."
+    "dica": "Suba as pernas (ou joelhos) enrolando a pelve em direção ao peito, sem balançar o corpo, e desça devagar sem relaxar o abdômen.",
+    "precisa": []
   },
   {
     "id": "hinge/stiff-unilateral-com-kettlebell",
@@ -4171,7 +4484,10 @@
     "idExterno": "Kettlebell_One-Legged_Deadlift",
     "nivel": "intermediario",
     "equipamento": "kettlebell",
-    "dica": "Joelhos levemente dobrados e fixos; empurre o quadril para trás levando o peso rente às pernas, coluna neutra. Desça até sentir o posterior alongar e volte com o quadril. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro. Segure o kettlebell firme, com o punho reto."
+    "dica": "Joelhos levemente dobrados e fixos; empurre o quadril para trás levando o peso rente às pernas, coluna neutra. Desça até sentir o posterior alongar e volte com o quadril. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro. Segure o kettlebell firme, com o punho reto.",
+    "precisa": [
+      "kettlebell"
+    ]
   },
   {
     "id": "triceps/triceps-frances-com-kettlebell",
@@ -4186,7 +4502,10 @@
     "idExterno": "Kettlebell_Overhead_Triceps_Extension",
     "nivel": "iniciante",
     "equipamento": "kettlebell",
-    "dica": "Peso acima da cabeça, cotovelos apontando para cima e perto da cabeça; desça o peso atrás da cabeça e estenda os braços de volta. Segure o kettlebell firme, com o punho reto."
+    "dica": "Peso acima da cabeça, cotovelos apontando para cima e perto da cabeça; desça o peso atrás da cabeça e estenda os braços de volta. Segure o kettlebell firme, com o punho reto.",
+    "precisa": [
+      "kettlebell"
+    ]
   },
   {
     "id": "vpush/desenvolvimento-sentado-com-kettlebell",
@@ -4201,7 +4520,10 @@
     "idExterno": "Kettlebell_Seated_Press",
     "nivel": "intermediario",
     "equipamento": "kettlebell",
-    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo. Segure o kettlebell firme, com o punho reto."
+    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo. Segure o kettlebell firme, com o punho reto.",
+    "precisa": [
+      "kettlebell"
+    ]
   },
   {
     "id": "hpush/supino-declinado-articulado",
@@ -4288,7 +4610,10 @@
     "idExterno": "Lying_One-Arm_Lateral_Raise",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Suba os braços para os lados até a altura dos ombros, cotovelos levemente dobrados e mãos na linha dos cotovelos, sem balançar o tronco. Desça devagar."
+    "dica": "Suba os braços para os lados até a altura dos ombros, cotovelos levemente dobrados e mãos na linha dos cotovelos, sem balançar o tronco. Desça devagar.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "hpull/remada-cavalinho-apoiada",
@@ -4360,7 +4685,8 @@
     "idExterno": "Oblique_Crunches",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Enrole o tronco levando o ombro em direção ao joelho oposto, sem puxar o pescoço com as mãos; desça devagar."
+    "dica": "Enrole o tronco levando o ombro em direção ao joelho oposto, sem puxar o pescoço com as mãos; desça devagar.",
+    "precisa": []
   },
   {
     "id": "hpull/remada-unilateral-com-kettlebell",
@@ -4375,7 +4701,10 @@
     "idExterno": "One-Arm_Kettlebell_Row",
     "nivel": "intermediario",
     "equipamento": "kettlebell",
-    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro. Segure o kettlebell firme, com o punho reto."
+    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro. Segure o kettlebell firme, com o punho reto.",
+    "precisa": [
+      "kettlebell"
+    ]
   },
   {
     "id": "hpush/supino-unilateral-com-halter",
@@ -4391,7 +4720,10 @@
     "idExterno": "One_Arm_Dumbbell_Bench_Press",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Escápulas juntas e para baixo, pés firmes e leve arco natural. Desça controlado até perto do peito, cotovelos a cerca de 45° do tronco, e empurre. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Escápulas juntas e para baixo, pés firmes e leve arco natural. Desça controlado até perto do peito, cotovelos a cerca de 45° do tronco, e empurre. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "biceps/rosca-scott-unilateral-com-halter",
@@ -4407,7 +4739,11 @@
     "idExterno": "One_Arm_Dumbbell_Preacher_Curl",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Braços apoiados no banco; suba até quase vertical e desça até quase estender os cotovelos, sem tirar os braços do apoio. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Braços apoiados no banco; suba até quase vertical e desça até quase estender os cotovelos, sem tirar os braços do apoio. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "core/pallof-press-com-rotacao",
@@ -4438,7 +4774,8 @@
     "idExterno": "Plank",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Antebraços sob os ombros, corpo reto da cabeça aos calcanhares; contraia abdômen e glúteo e não deixe o quadril cair nem subir. Respire normalmente."
+    "dica": "Antebraços sob os ombros, corpo reto da cabeça aos calcanhares; contraia abdômen e glúteo e não deixe o quadril cair nem subir. Respire normalmente.",
+    "precisa": []
   },
   {
     "id": "squat/agachamento-sumo-com-halter",
@@ -4454,7 +4791,10 @@
     "idExterno": "Plie_Dumbbell_Squat",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Pés bem afastados e pontas viradas para fora; desça com o tronco ereto, joelhos na direção dos pés, e suba apertando o glúteo."
+    "dica": "Pés bem afastados e pontas viradas para fora; desça com o tronco ereto, joelhos na direção dos pés, e suba apertando o glúteo.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "biceps/rosca-scott-martelo-com-halter",
@@ -4470,7 +4810,11 @@
     "idExterno": "Preacher_Hammer_Dumbbell_Curl",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Braços apoiados no banco; suba até quase vertical e desça até quase estender os cotovelos, sem tirar os braços do apoio."
+    "dica": "Braços apoiados no banco; suba até quase vertical e desça até quase estender os cotovelos, sem tirar os braços do apoio.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "hpush/flexao-de-braco-aberta",
@@ -4486,7 +4830,8 @@
     "idExterno": "Push-Up_Wide",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre."
+    "dica": "Mãos um pouco além da largura dos ombros, corpo reto da cabeça aos pés e abdômen firme. Desça até o peito quase tocar o chão e empurre.",
+    "precisa": []
   },
   {
     "id": "biceps/rosca-inversa-com-barra",
@@ -4547,7 +4892,10 @@
     "idExterno": "Reverse_Flyes_With_External_Rotation",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Abra os braços para os lados e para trás com os cotovelos levemente dobrados, juntando as escápulas no fim, sem subir os ombros. Volte devagar."
+    "dica": "Abra os braços para os lados e para trás com os cotovelos levemente dobrados, juntando as escápulas no fim, sem subir os ombros. Volte devagar.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "hpull/remada-curvada-supinada",
@@ -4623,7 +4971,8 @@
     "idExterno": "Russian_Twist",
     "nivel": "intermediario",
     "equipamento": "peso do corpo",
-    "dica": "Sentado com o tronco inclinado para trás e coluna reta, gire o tronco de um lado para o outro levando o peso, sem só mexer os braços."
+    "dica": "Sentado com o tronco inclinado para trás e coluna reta, gire o tronco de um lado para o outro levando o peso, sem só mexer os braços.",
+    "precisa": []
   },
   {
     "id": "rear/crucifixo-inverso-sentado",
@@ -4639,7 +4988,10 @@
     "idExterno": "Seated_Bent-Over_Rear_Delt_Raise",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Abra os braços para os lados e para trás com os cotovelos levemente dobrados, juntando as escápulas no fim, sem subir os ombros. Volte devagar."
+    "dica": "Abra os braços para os lados e para trás com os cotovelos levemente dobrados, juntando as escápulas no fim, sem subir os ombros. Volte devagar.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "biceps/rosca-sentado-com-halteres",
@@ -4655,7 +5007,10 @@
     "idExterno": "Seated_Dumbbell_Curl",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Cotovelos colados ao corpo e tronco parado; suba o peso dobrando só os cotovelos e desça devagar até quase estender os braços."
+    "dica": "Cotovelos colados ao corpo e tronco parado; suba o peso dobrando só os cotovelos e desça devagar até quase estender os braços.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "hpull/remada-unilateral-no-cabo-sentado",
@@ -4686,7 +5041,10 @@
     "idExterno": "Seated_Side_Lateral_Raise",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Suba os braços para os lados até a altura dos ombros, cotovelos levemente dobrados e mãos na linha dos cotovelos, sem balançar o tronco. Desça devagar."
+    "dica": "Suba os braços para os lados até a altura dos ombros, cotovelos levemente dobrados e mãos na linha dos cotovelos, sem balançar o tronco. Desça devagar.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "chest/crossover-unilateral",
@@ -4731,7 +5089,8 @@
     "idExterno": "Sit-Up",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Enrole o tronco aproximando as costelas do quadril, sem puxar o pescoço; solte o ar ao subir e desça devagar sem relaxar o abdômen."
+    "dica": "Enrole o tronco aproximando as costelas do quadril, sem puxar o pescoço; solte o ar ao subir e desça devagar sem relaxar o abdômen.",
+    "precisa": []
   },
   {
     "id": "triceps/supino-fechado-no-smith",
@@ -4818,7 +5177,10 @@
     "idExterno": "Split_Squat_with_Dumbbells",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Um pé à frente e outro atrás, os dois no chão e afastados; desça na vertical até o joelho de trás quase tocar o chão, tronco ereto, e suba com a perna da frente."
+    "dica": "Um pé à frente e outro atrás, os dois no chão e afastados; desça na vertical até o joelho de trás quase tocar o chão, tronco ereto, e suba com a perna da frente.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "vpush/desenvolvimento-alternado-em-pe",
@@ -4834,7 +5196,10 @@
     "idExterno": "Standing_Alternating_Dumbbell_Press",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro."
+    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo. Faça um lado de cada vez: comece pelo mais fraco e repita as mesmas repetições no outro.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "calves/panturrilha-em-pe-com-barra",
@@ -4895,7 +5260,10 @@
     "idExterno": "Standing_Dumbbell_Press",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo."
+    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "biceps/rosca-inversa-com-halteres",
@@ -4911,7 +5279,10 @@
     "idExterno": "Standing_Dumbbell_Reverse_Curl",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Pegada por cima (palmas para baixo), cotovelos junto ao corpo; suba até a altura do peito e desça devagar. Trabalha antebraço e braquial."
+    "dica": "Pegada por cima (palmas para baixo), cotovelos junto ao corpo; suba até a altura do peito e desça devagar. Trabalha antebraço e braquial.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "biceps/rosca-unilateral-no-cabo",
@@ -4957,7 +5328,10 @@
     "idExterno": "Standing_Palms-In_Dumbbell_Press",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo."
+    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "hinge/stiff-com-barra",
@@ -5003,7 +5377,8 @@
     "idExterno": "Tuck_Crunch",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Suba as pernas (ou joelhos) enrolando a pelve em direção ao peito, sem balançar o corpo, e desça devagar sem relaxar o abdômen."
+    "dica": "Suba as pernas (ou joelhos) enrolando a pelve em direção ao peito, sem balançar o corpo, e desça devagar sem relaxar o abdômen.",
+    "precisa": []
   },
   {
     "id": "biceps/rosca-scott-com-halteres",
@@ -5019,7 +5394,11 @@
     "idExterno": "Two-Arm_Dumbbell_Preacher_Curl",
     "nivel": "iniciante",
     "equipamento": "halteres",
-    "dica": "Braços apoiados no banco; suba até quase vertical e desça até quase estender os cotovelos, sem tirar os braços do apoio."
+    "dica": "Braços apoiados no banco; suba até quase vertical e desça até quase estender os cotovelos, sem tirar os braços do apoio.",
+    "precisa": [
+      "halteres",
+      "banco"
+    ]
   },
   {
     "id": "vpush/desenvolvimento-com-kettlebells",
@@ -5034,7 +5413,10 @@
     "idExterno": "Two-Arm_Kettlebell_Military_Press",
     "nivel": "intermediario",
     "equipamento": "kettlebell",
-    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo. Segure o kettlebell firme, com o punho reto."
+    "dica": "Abdômen firme e glúteo contraído, sem arquear a lombar. Empurre o peso acima da cabeça até quase estender os cotovelos e desça até a altura do queixo. Segure o kettlebell firme, com o punho reto.",
+    "precisa": [
+      "kettlebell"
+    ]
   },
   {
     "id": "hpull/remada-com-kettlebells",
@@ -5049,7 +5431,10 @@
     "idExterno": "Two-Arm_Kettlebell_Row",
     "nivel": "intermediario",
     "equipamento": "kettlebell",
-    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura. Segure o kettlebell firme, com o punho reto."
+    "dica": "Coluna neutra e peito aberto; puxe levando os cotovelos em direção ao quadril e junte as escápulas no fim. Volte alongando, sem perder a postura. Segure o kettlebell firme, com o punho reto.",
+    "precisa": [
+      "kettlebell"
+    ]
   },
   {
     "id": "vpull/barra-fixa-pegada-neutra",
@@ -5065,7 +5450,10 @@
     "idExterno": "V-Bar_Pullup",
     "nivel": "iniciante",
     "equipamento": "peso do corpo",
-    "dica": "Pendure-se com os ombros ativos (puxados para baixo); suba levando o peito em direção à barra, cotovelos para baixo, e desça até estender os braços."
+    "dica": "Pendure-se com os ombros ativos (puxados para baixo); suba levando o peito em direção à barra, cotovelos para baixo, e desça até estender os braços.",
+    "precisa": [
+      "barrafixa"
+    ]
   },
   {
     "id": "hpush/supino-reto-pegada-aberta",
@@ -5126,7 +5514,10 @@
     "idExterno": "Zottman_Curl",
     "nivel": "intermediario",
     "equipamento": "halteres",
-    "dica": "Suba como numa rosca normal (palmas para cima), gire as palmas para baixo no topo e desça devagar assim. Trabalha bíceps e antebraço."
+    "dica": "Suba como numa rosca normal (palmas para cima), gire as palmas para baixo no topo e desça devagar assim. Trabalha bíceps e antebraço.",
+    "precisa": [
+      "halteres"
+    ]
   },
   {
     "id": "power/salto-vertical",
@@ -5142,7 +5533,8 @@
     "sinonimos": [
       "salto parado"
     ],
-    "dica": "Desça um pouco e salte o mais alto possível, com intenção máxima. Aterrisse macio, joelhos alinhados aos pés."
+    "dica": "Desça um pouco e salte o mais alto possível, com intenção máxima. Aterrisse macio, joelhos alinhados aos pés.",
+    "precisa": []
   },
   {
     "id": "power/salto-na-caixa",
@@ -5186,7 +5578,10 @@
     "sinonimos": [
       "swing"
     ],
-    "dica": "O movimento é do quadril, não dos braços: empurre o quadril para trás e projete-o à frente com força, deixando o peso subir até a altura do peito. Segure o kettlebell firme, com o punho reto."
+    "dica": "O movimento é do quadril, não dos braços: empurre o quadril para trás e projete-o à frente com força, deixando o peso subir até a altura do peito. Segure o kettlebell firme, com o punho reto.",
+    "precisa": [
+      "kettlebell"
+    ]
   },
   {
     "id": "power/salto-horizontal",
@@ -5202,7 +5597,8 @@
     "sinonimos": [
       "salto em distância"
     ],
-    "dica": "Balance os braços, salte o mais longe possível e aterrisse macio, com joelhos alinhados. Recomponha-se antes do próximo."
+    "dica": "Balance os braços, salte o mais longe possível e aterrisse macio, com joelhos alinhados. Recomponha-se antes do próximo.",
+    "precisa": []
   },
   {
     "id": "power/swing-com-halter",
@@ -5214,7 +5610,10 @@
     },
     "seguroPara": {},
     "fonte": "curado",
-    "dica": "O movimento é do quadril, não dos braços: empurre o quadril para trás e projete-o à frente com força, deixando o peso subir até a altura do peito."
+    "dica": "O movimento é do quadril, não dos braços: empurre o quadril para trás e projete-o à frente com força, deixando o peso subir até a altura do peito.",
+    "precisa": [
+      "halteres|kettlebell"
+    ]
   },
   {
     "id": "power/agachamento-com-salto",
@@ -5230,7 +5629,8 @@
     "sinonimos": [
       "agachamento explosivo"
     ],
-    "dica": "Desça um pouco e salte o mais alto possível, com intenção máxima. Aterrisse macio, joelhos alinhados aos pés."
+    "dica": "Desça um pouco e salte o mais alto possível, com intenção máxima. Aterrisse macio, joelhos alinhados aos pés.",
+    "precisa": []
   },
   {
     "id": "rear/rotacao-externa-no-cabo",
@@ -5261,7 +5661,10 @@
     "sinonimos": [
       "manguito rotador"
     ],
-    "dica": "Cotovelo junto ao corpo e dobrado a 90°; gire o antebraço para fora devagar, sem mexer o tronco. Carga leve: é para o manguito rotador. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta."
+    "dica": "Cotovelo junto ao corpo e dobrado a 90°; gire o antebraço para fora devagar, sem mexer o tronco. Carga leve: é para o manguito rotador. Prenda bem o elástico; a resistência aumenta no fim do movimento, então controle a volta.",
+    "precisa": [
+      "elastico"
+    ]
   },
   {
     "id": "rear/rotacao-externa-deitado-com-halter",
@@ -5277,6 +5680,9 @@
     "sinonimos": [
       "manguito rotador"
     ],
-    "dica": "Cotovelo junto ao corpo e dobrado a 90°; gire o antebraço para fora devagar, sem mexer o tronco. Carga leve: é para o manguito rotador."
+    "dica": "Cotovelo junto ao corpo e dobrado a 90°; gire o antebraço para fora devagar, sem mexer o tronco. Carga leve: é para o manguito rotador.",
+    "precisa": [
+      "halteres"
+    ]
   }
 ]

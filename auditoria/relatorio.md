@@ -1,6 +1,6 @@
 # Auditoria dos planos do Kora
 
-Versão 0.17.0 · 2000 perfis aleatórios (semente fixa) + 16 perfis-gabarito. Gerado por `npm run auditar`.
+Versão 0.19.0 · 2000 perfis aleatórios (semente fixa) + 16 perfis-gabarito. Gerado por `npm run auditar`.
 
 A régua está em `auditoria/referencias.json`, separada do motor. Cada critério diz se é **evidência** (com fonte) ou **convenção prática**.
 

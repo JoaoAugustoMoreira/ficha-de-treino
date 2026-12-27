@@ -30,16 +30,41 @@ function autoSplit(n,pf){ if(n<=3) return "full"; if(n===4) return "ul"; if(n===
 const beginner=pf=>pf.exp==="nunca"||pf.exp==="ate6";
 function weeksIn(pf){ if(!pf||!pf.inicio) return 0; return Math.floor((new Date(todayISO()+"T12:00:00")-new Date(pf.inicio+"T12:00:00"))/(7*864e5)); }
 const tecnica=pf=>beginner(pf)&&weeksIn(pf)<2;
+/* já treinou, mas hoje quase não faz musculação: 2 semanas de volta mais leves, contadas do dia em que respondeu (pf.retorno) */
+const voltando=pf=>!beginner(pf)&&pf.freqMusc==="0-1"&&weeksIn({inicio:pf.retorno||pf.inicio})<2;
+/* salto grande entre os dias que a pessoa treina hoje e os que marcou (convenção prática: só avisa, não muda o plano) */
+const ATUAL={"0-1":1,"2-3":3,"4-5":5,"6-7":7};
+function saltoDias(pf){ const h=ATUAL[pf.freqAtual], n=liftDays(pf); return h&&n-h>=3?{hoje:pf.freqAtual,quer:n,comece:Math.min(3,n)}:null; }
 
 /* exercícios possíveis em cada local (academia completa tem tudo; básica tem o da básica e o de casa; casa só o de casa) */
 const AVAIL=(()=>{ const a={completa:new Set(DATA.exercicios.map(e=>e.nome)),basica:new Set(),casa:new Set()};
   DATA.exercicios.forEach(e=>{ const L=e.locais||{}; if(L.casa!=null){ a.casa.add(e.nome); a.basica.add(e.nome); } if(L.basica!=null) a.basica.add(e.nome); }); return a; })();
+/* equipamento em casa (pf.equip): cada exercício de casa diz do que precisa ("a|b" = um ou outro). Perfil antigo, sem a resposta: vale tudo, como antes */
+const EQUIP={halteres:"Halteres",kettlebell:"Kettlebell",elastico:"Elásticos",barrafixa:"Barra fixa",banco:"Banco"};
+const usaEquip=pf=>pf.local==="casa"&&Array.isArray(pf.equip);
+/* por nome: o mesmo exercício pode aparecer em mais de um padrão, e só a entrada de casa diz do que precisa */
+const PRECISA={}; DATA.exercicios.forEach(e=>{ if(e.precisa) PRECISA[e.nome]=e.precisa; });
+const temEquip=(pf,n)=>(PRECISA[n]||[]).every(r=>r.split("|").some(x=>pf.equip.includes(x)));
+function disponiveis(pf){ const can=AVAIL[pf.local||"completa"]||AVAIL.completa; return usaEquip(pf)?new Set([...can].filter(n=>temEquip(pf,n))):can; }
+const temPeso=pf=>pf.equip.includes("halteres")||pf.equip.includes("kettlebell");
+/* dá para fazer este padrão com o que a pessoa tem? Falta de equipamento nunca faz trocar um exercício seguro para a dor por um inseguro: nesse caso o padrão sai */
+function viavel(p,pf){ if(!usaEquip(pf)) return true; const def=LIB[p], casa=def.o.casa, tem=casa.filter(n=>temEquip(pf,n)); if(!tem.length) return false;
+  const uns=unsafeFor(def,pf), min=l=>Math.min(...l.map(uns)); return min(tem)<=min(casa); }
+/* estilo preferido: põe na frente os exercícios do tipo que a pessoa gosta. Iniciante continua sem barra livre e sem barra fixa */
+const ESTILOS={maquinas:"Máquinas e cabos",livres:"Pesos livres",kettlebell:"Kettlebell",funcional:"Funcional"};
+function doEstilo(n,pf){ const c=complexity(n), eq=(EXBYNAME[n]||{}).equipamento||"";
+  if(beginner(pf)&&(c>2||/barra fixa|renegada/i.test(n))) return false;
+  if(pf.estilo==="maquinas") return c===1&&!/elástico/i.test(n);
+  if(pf.estilo==="livres") return c>1&&/halter|kettlebell|com barra|livre|terra|militar|barra t/i.test(n+" "+eq)&&!/elástico/i.test(n);
+  if(pf.estilo==="kettlebell") return /kettlebell|goblet|swing/i.test(n+" "+eq);
+  if(pf.estilo==="funcional") return c>1&&(pf.local==="casa"&&/flexão/i.test(n))||/kettlebell|goblet|swing|unilateral|afundo|passada|step-up|búlgaro|barra fixa|invertida|renegada|prancha|copenhagen|bird dog|dead bug|farmer/i.test(n);
+  return false; }
 /* quantas das dores da pessoa o exercício NÃO respeita (só conta a dor que tem opção segura disponível no local) */
 function unsafeFor(def,pf){ const can=AVAIL[pf.local||"completa"]||AVAIL.completa;
   const lists=(pf.dores||[]).map(d=>def[d]&&def[d].filter(x=>can.has(x))).filter(l=>l&&l.length);
   return n=>lists.filter(l=>!l.includes(n)).length; }
 function pickOpts(def,pf){
-  const loc=pf.local||"completa"; let opts=(def.o[loc]||def.o.completa).slice(); const can=AVAIL[loc]||AVAIL.completa;
+  const loc=pf.local||"completa"; let opts=(def.o[loc]||def.o.completa).slice(); const can=disponiveis(pf); if(usaEquip(pf)) opts=opts.filter(x=>can.has(x));
   (pf.dores||[]).forEach(d=>{ if(def[d]){ const safe=def[d].filter(x=>can.has(x)); opts=safe.concat(opts.filter(x=>!safe.includes(x))); } });
   /* com mais de uma dor: primeiro o que é seguro para todas, depois para a maioria */
   const uns=unsafeFor(def,pf); opts=opts.map((o,i)=>[o,i]).sort((a,b)=>uns(a[0])-uns(b[0])||a[1]-b[1]).map(x=>x[0]);
@@ -78,6 +103,8 @@ function makeEx(p,sets,pf,G,why){ const def=LIB[p], P=def.k==="C"?G.C:def.k==="P
   return {p,k:def.k,m:def.m,sets,lo:leve?6:P.lo,hi:leve?10:P.hi,rpe,rest:curto?120:P.rest,low:!!def.low,how:def.how||"",why}; }
 
 function buildPlan(pf){
+  /* modelo do treino i, só com o que dá para fazer com o equipamento da pessoa */
+  const modelo=i=>{ const t=T[sp.t[i%sp.t.length]]; return usaEquip(pf)?{...t,s:t.s.filter(s=>viavel(s.p,pf))}:t; };
   const why=[], add=(t,ev)=>why.push({t,ev});
   const want=(pf.dias||[]).length||3, lift=liftDays(pf), sk=splitFor(pf,lift), sp=SPLITS[sk];
   const G=GOALS[pf.objetivo]||GOALS.misto, G2=pf.secundario?GOALS[pf.secundario]:null, lv=nivel(pf), skills=(pf.habilidades||[]).filter(h=>HAB[h]);
@@ -107,7 +134,7 @@ function buildPlan(pf){
     target[m]=Math.max(2,Math.round(t)); tWhy[m]=w; });
   add(`Meta de séries por músculo na semana: ${range[0]}–${range[1]} para o seu objetivo (${G.nome.toLowerCase()}) e nível; você começa perto de ${Math.round(range[0]+(range[1]-range[0])*pos)}${volPos>0?" (você prefere volume alto)":volPos<0?" (você prefere volume menor)":""}.`,"volume");
   /* 3. divisão e frequência */
-  const tms=[...Array(lift).keys()].map(i=>T[sp.t[i%sp.t.length]]);
+  const tms=[...Array(lift).keys()].map(modelo);
   add(`${lift} dias de musculação → ${sp.nome}. ${sp.por}`,"frequencia");
   const freq={}; MUSCLES.forEach(m=>freq[m]=0); tms.forEach(t=>new Set(t.s.map(s=>LIB[s.p].m)).forEach(m=>freq[m]++));
   /* 4. distribuição: compostos primeiro (contam fração para os auxiliares), depois acessórios até completar a meta, dentro do tempo */
@@ -126,7 +153,7 @@ function buildPlan(pf){
   days.forEach(d=>{ const slots=d.tm.s.map((s,i)=>({...s,i,def:LIB[s.p]})); let t=0;
     const sess={}; const fit=e=>t+exMinutes(e)<=minutes;
     /* blocos de habilidade: no máximo 1 por treino, nos primeiros treinos compatíveis */
-    for(const b of blocks){ if(b.feitos>=b.vezes) continue; const ok=b.padrao==="vpull"?slots.some(s=>s.p==="vpull"||s.p==="hpull"):true; if(!ok) continue;
+    for(const b of blocks){ if(b.feitos>=b.vezes||!viavel(b.padrao,pf)) continue; const ok=b.padrao==="vpull"?slots.some(s=>s.p==="vpull"||s.p==="hpull"):true; if(!ok) continue;
       const e=makeEx(b.padrao,3,pf,G,[b.esp?{t:`Saltos 1× por semana: melhoram sprint e impulsão em quem joga ${b.esp.toLowerCase()}.`,ev:"coletivos-sprint"}:{t:`Habilidade: ${HAB[b.h].nome.toLowerCase()}. ${HAB[b.h].porque}`,ev:HAB[b.h].ev}]); e.skill=b.h; e.pref=b.preferir&&b.preferir[String(lv)];
       if(b.padrao==="vpull"){ e.k="C"; } if(fit(e)){ d.ex.push(e); t+=exMinutes(e); b.feitos=(b.feitos||0)+1; credit(e.p,e.sets); sess[e.m]=(sess[e.m]||0)+e.sets; break; } }
     const comp=slots.filter(s=>s.def.k==="C"&&!(s.p==="vpull"&&d.ex.some(e=>e.skill==="barra")));
@@ -164,7 +191,7 @@ function buildPlan(pf){
     d.min=Math.round(t+5); delete d.tm; });
   /* prevenção por esporte: exercício específico 1× por semana (2 séries), num dia da região certa */
   const prev=[]; espAtivos.forEach(x=>(PERF[x.mod].prevencao||[]).forEach(p=>{ if(!prev.some(q=>q.nome===p.nome)) prev.push({...p,esp:x.mod}); }));
-  prev.forEach(p=>{ const low=LOWER.has(p.padrao); let cand=days.filter(d=>low?regionOf(d).L>0.4:regionOf(d).U>0.4); if(!cand.length) cand=days.slice(); cand.sort((a,b)=>a.min-b.min);
+  prev.forEach(p=>{ if(usaEquip(pf)&&(!viavel(p.padrao,pf)||![p.nome].concat(p.alt||[]).some(n=>temEquip(pf,n)))) return; const low=LOWER.has(p.padrao); let cand=days.filter(d=>low?regionOf(d).L>0.4:regionOf(d).U>0.4); if(!cand.length) cand=days.slice(); cand.sort((a,b)=>a.min-b.min);
     for(const d of cand){ if(d.ex.some(e=>e.prevNome===p.nome)) break;
       /* o dia já tem um exercício do mesmo padrão: ele vira a prevenção (sem repetir o exercício) */
       const same=d.ex.find(x=>x.p===p.padrao&&!x.prevNome); if(same){ same.prevNome=p.nome; same.prevAlt=p.alt||[]; same.why.push({t:`Prevenção para ${p.esp.toLowerCase()}: ${p.motivo}.`,ev:p.ev}); break; }
@@ -174,13 +201,13 @@ function buildPlan(pf){
       if(d.min-5+exMinutes(e)<=minutes){ d.ex.push(e); d.min=Math.round(d.min+exMinutes(e)); credit(p.padrao,2); break; } } });
   /* passe final: músculo que ficou abaixo da metade da meta ganha 2 séries onde ainda couber no tempo */
   MUSCLES.forEach(m=>{ if(got[m]>=target[m]*0.5) return;
-    for(const d of days){ const tm=T[sp.t[days.indexOf(d)%sp.t.length]]; const s=tm.s.find(x=>LIB[x.p].m===m&&LIB[x.p].k!=="C"&&!d.ex.some(e=>e.p===x.p)); if(!s) continue;
+    for(const d of days){ const tm=modelo(days.indexOf(d)); const s=tm.s.find(x=>LIB[x.p].m===m&&LIB[x.p].k!=="C"&&!d.ex.some(e=>e.p===x.p)); if(!s) continue;
       const e=makeEx(s.p,2,pf,G,[{t:`${m[0].toUpperCase()+m.slice(1)}: estava abaixo da metade da meta da semana; 2 séries para não ficar sem estímulo.`,ev:"volume"}]); e.o=s.o;
       if(d.min-5+exMinutes(e)<=minutes){ d.ex.push(e); d.min=Math.round(d.min+exMinutes(e)); credit(s.p,2); if(got[m]>=target[m]*0.5) break; } } });
   /* hipertrofia: pelo menos 2 séries diretas de bíceps e de tríceps na semana (os compostos contam meia série; o trabalho direto completa).
      Só em dia de tronco ou corpo inteiro: no dia de pernas, o braço tiraria tempo de músculo grande. */
-  if(["hipertrofia","misto"].includes(pf.objetivo)) ["biceps","triceps"].forEach(p=>{ if(days.some(d=>d.ex.some(e=>e.p===p))) return;
-    const order=days.map((d,i)=>({d,has:T[sp.t[i%sp.t.length]].s.some(x=>x.p===p)})).filter(x=>regionOf(x.d).L<0.5).sort((a,b)=>(b.has-a.has)||(a.d.min-b.d.min));
+  if(["hipertrofia","misto"].includes(pf.objetivo)) ["biceps","triceps"].forEach(p=>{ if(!viavel(p,pf)||days.some(d=>d.ex.some(e=>e.p===p))) return;
+    const order=days.map((d,i)=>({d,has:modelo(i).s.some(x=>x.p===p)})).filter(x=>regionOf(x.d).L<0.5).sort((a,b)=>(b.has-a.has)||(a.d.min-b.d.min));
     for(const {d} of order){ const e=makeEx(p,2,pf,G,[{t:`${p==="biceps"?"Bíceps":"Tríceps"}: 2 séries diretas na semana. Os compostos já trabalham o braço (contam meia série), e o trabalho direto completa para quem busca hipertrofia.`,ev:"volume"}]);
       for(let k=0;k<2&&d.min-5+exMinutes(e)>minutes;k++){ const big=d.ex.filter(x=>x.k==="A"&&!x.prevNome&&x.sets>=3).sort((a,b)=>b.sets-a.sets)[0]; if(!big) break; const before=exMinutes(big); big.sets--; big.rpe=big.rpe.slice(0,big.sets); d.min=Math.round(d.min-before+exMinutes(big)); credit(big.p,-1); }
       if(d.min-5+exMinutes(e)<=minutes){ d.ex.push(e); d.min=Math.round(d.min+exMinutes(e)); credit(p,2); break; } } });
@@ -190,8 +217,9 @@ function buildPlan(pf){
      ou o número de exercícios não leva o rascunho nem a troca de um exercício para outro */
   days.forEach(d=>{ const dayUsed=new Set(), nP={}; d.ex.forEach((e,i)=>{ nP[e.p]=(nP[e.p]||0)+1; e.id=d.key+"_"+e.p+(nP[e.p]>1?nP[e.p]:""); const def=LIB[e.p]; let opts=pickOpts(def,pf); const uns=unsafeFor(def,pf);
     const rot=(e.o||0)%opts.length; opts=opts.slice(rot).concat(opts.slice(0,rot));
+    if(pf.estilo) opts=opts.filter(n=>doEstilo(n,pf)).concat(opts.filter(n=>!doEstilo(n,pf)));
     /* dor vem antes de tudo: variação, prevenção e nível nunca trocam um exercício seguro por um que não é */
-    const score=(n,ix)=>uns(n)*1000+(e.prevNome?(n===e.prevNome?-100:e.prevAlt.includes(n)?-90+e.prevAlt.indexOf(n):0):0)-(recom.has(n)?6:0)+ix+(Math.max(0,complexity(n)-1))*W+((used[e.p]||[]).includes(n)?4:0)+(dayUsed.has(n)?60:0)-(e.pref&&e.pref.includes(n)?20-e.pref.indexOf(n):0)-(habCore&&e.p==="core"&&habCore.includes(n)?10:0);
+    const score=(n,ix)=>uns(n)*1000+(e.prevNome?(n===e.prevNome?-100:e.prevAlt.includes(n)?-90+e.prevAlt.indexOf(n):0):0)-(recom.has(n)?6:0)-(pf.estilo&&doEstilo(n,pf)?12:0)+ix+(Math.max(0,complexity(n)-1))*W+((used[e.p]||[]).includes(n)?4:0)+(dayUsed.has(n)?60:0)-(e.pref&&e.pref.includes(n)?20-e.pref.indexOf(n):0)-(habCore&&e.p==="core"&&habCore.includes(n)?10:0);
     let best=0; opts.forEach((n,ix)=>{ if(score(n,ix)<score(opts[best],best)) best=ix; });
     const pick=opts[best]; e.opts=[pick].concat(opts.filter(x=>x!==pick));
     if(recom.has(pick)&&!e.prevNome) e.why.push({t:`${pick}: recomendado para quem faz ${recom.get(pick).toLowerCase()}.`,ev:(PERF[recom.get(pick)].ev||[])[0]});
@@ -203,9 +231,14 @@ function buildPlan(pf){
     (used[e.p]=used[e.p]||[]).push(pick); dayUsed.add(pick); delete e.pref; delete e.o; delete e.i; delete e.prevAlt; });
     /* a única opção segura para a dor já está no treino: sai o exercício repetido (melhor que trocar por um inseguro) */
     if(d.ex.some(e=>e.dup)){ d.ex.filter(e=>e.dup).forEach(e=>credit(e.p,-e.sets)); d.ex=d.ex.filter(e=>!e.dup); d.min=Math.round(d.ex.reduce((a,e)=>a+exMinutes(e),0)+5); } });
+  if(pf.estilo&&ESTILOS[pf.estilo]){ const todos=days.flatMap(d=>d.ex), n=todos.filter(e=>doEstilo(e.opts[0],pf)).length;
+    add(n?`Estilo preferido (${ESTILOS[pf.estilo].toLowerCase()}): ${n} dos ${todos.length} exercícios da semana. Os estudos não acharam diferença de músculo entre máquinas e pesos livres; a força cresce mais no equipamento em que você treina.`
+      :`Estilo preferido (${ESTILOS[pf.estilo].toLowerCase()}): não há opção desse tipo que caiba no seu local, nível e dores. Troque os exercícios quando quiser.`,"selecao"); }
+  if(usaEquip(pf)) add(pf.equip.length?`Treino em casa com o que você tem: ${pf.equip.map(x=>(EQUIP[x]||x).toLowerCase()).join(", ")}.`:"Treino em casa só com o peso do corpo. Quando ficar fácil, um elástico já aumenta as opções.",pf.equip.includes("elastico")?"elastico":pf.equip.length?"selecao":"faixa-reps");
+  const soKb=usaEquip(pf)&&pf.equip.includes("kettlebell")&&!pf.equip.includes("halteres");
   /* treinado (mais de 1 ano): dia de FORÇA (treinos "A": compostos 4–6 reps, 3 min) e dia de HIPERTROFIA (treinos "B": 8–12 reps).
      Variar dentro da semana rende mais força em quem já treina (Moesgaard 2022). Acessórios não mudam. */
-  if(lv===2&&["hipertrofia","misto"].includes(pf.objetivo)&&pf.ondulacao!=="nao"){
+  if(lv===2&&["hipertrofia","misto"].includes(pf.objetivo)&&pf.ondulacao!=="nao"&&!(usaEquip(pf)&&!temPeso(pf))){
     const FORCA=new Set(["UA","LA","PA","PuA","LgA","FA"]), HIPER=new Set(["UB","LB","PB","PuB","LgB","FC"]); let mudou=0;
     days.forEach(d=>{ const f=FORCA.has(d.tk), hp=HIPER.has(d.tk); if(!f&&!hp) return;
       d.ex.filter(e=>e.k==="C"&&!e.skill&&!e.prevNome).forEach(e=>{ Object.assign(e,f?{lo:4,hi:6,rest:180}:{lo:8,hi:12,rest:120}); e.rpe=e.rpe.map((r,i)=>f?[8,8,8.5,8.5][i]||8.5:[8,8.5,9,9][i]||9);
@@ -215,6 +248,9 @@ function buildPlan(pf){
       for(const r of [150,120]){ if(!f||m<=(Number(pf.tempo)||60)) break; fortes.forEach(e=>e.rest=r); m=tot(); }
       d.min=Math.round(m); d.n=d.n+(f?" · Força":" · Hipertrofia"); });
     if(mudou) add("Você treina há mais de 1 ano: os treinos A são de força (4–6 reps nos principais) e os B de hipertrofia (8–12). Variar dentro da semana rende mais força em quem já treina.","periodizacao"); }
+  /* em casa, exercício só com o corpo: não dá para ajustar a carga, então a faixa de repetições abre (cargas leves também dão músculo perto do limite) */
+  if(usaEquip(pf)) days.forEach(d=>d.ex.forEach(e=>{ const n=e.opts[0]; if(e.k==="P"||e.p==="core"||!PRECISA[n]||PRECISA[n].length) return;
+    e.lo=8; e.hi=20; e.rest=Math.min(e.rest,120); e.why.push({t:"Só com o corpo: 8 a 20 repetições, parando perto do limite. Ficou fácil? Desça mais devagar ou troque pela versão mais difícil.",ev:"faixa-reps"}); }));
   /* treino curto (até 45 min): acessórios opostos em bi-set (1 série de cada, descanso depois do par). Mesmo volume, menos tempo */
   if((Number(pf.tempo)||60)<=45){ const PARES=[["biceps","triceps"],["lateral","rear"],["quad","ham"],["glute","adductor"],["calves","core"]];
     days.forEach(d=>{ let poupou=0; PARES.forEach(([a,b])=>{ const x=d.ex.find(e=>e.p===a&&e.k==="A"&&!e.bs), y=d.ex.find(e=>e.p===b&&e.k==="A"&&!e.bs); if(!x||!y) return;
@@ -244,10 +280,17 @@ function buildPlan(pf){
   const notes=[];
   if(want>lift) notes.push(`Você marcou ${want} dias. Para quem está começando, ${lift} dias de musculação dão o melhor resultado; ${extra.length?`os dias extras (${extra.map(d=>DOWN[d]).join(", ")}) ficam para cardio`:"os outros dias ficam livres ou para cardio"}.`);
   if(!sp.dias.includes(lift)) notes.push(`A divisão "${sp.nome}" foi pensada para ${sp.dias.join(" ou ")} dias; com ${lift} dias alguns grupos treinam com frequência desigual.`);
-  const semTreino=["peito","costas","pernas","posterior","ombros"].filter(m=>!freq[m]);
+  const semTreino=usaEquip(pf)?[]:["peito","costas","pernas","posterior","ombros"].filter(m=>!freq[m]);
   if(semTreino.length) notes.push(`Com ${lift} dias, a divisão "${sp.nome}" deixa ${semTreino.join(", ")} sem treino na semana. Escolha "Automático" ou marque mais dias.`);
   if(arr.pen>=2) notes.push("Com os dias de musculação e de esporte que você marcou, algum treino de pernas ficou perto de uma atividade forte. Se puder, deixe 1 dia entre eles.");
   add(`A cada ${CICLO} semanas, 1 semana leve (deload): metade das séries e esforço 6, nos mesmos dias. Serve para controlar o cansaço; parar de vez atrasaria a força.`,"deload");
+  if(voltando(pf)){ days.forEach(d=>d.ex.forEach(e=>{ if(e.k!=="P") e.rpe=e.rpe.map((r,i)=>Math.min(r,i?7:6.5)); }));
+    add("Voltando à musculação: 2 semanas mais leves (esforço até 7) antes do plano normal. O que se perde numa pausa volta rápido; as 2 semanas são convenção prática.","retorno");
+    notes.push("Semanas 1 e 2: volta gradual. Use cargas em que sobram 3–4 repetições, mesmo que pareça fácil."); }
+  const salto=saltoDias(pf); if(salto) notes.push(`Hoje você treina ${salto.hoje.replace("-"," a ")} dias por semana e o plano tem ${salto.quer}. Se pesar, comece por ${salto.comece} dias e aumente depois de 3 ou 4 semanas (convenção prática).`);
+  if(usaEquip(pf)){ const fora=["peito","costas","pernas","posterior","ombros","braços"].filter(m=>!freq[m]&&T&&sp.t.some(k=>T[k].s.some(s=>LIB[s.p].m===m)));
+    if(fora.length) notes.push(`Com o equipamento que você marcou, não há exercício ${(pf.dores||[]).length?"seguro para a sua dor ":""}que treine direto: ${fora.join(", ")}. ${pf.equip.includes("elastico")?"Halteres ajudam":"Um elástico já ajuda"}.`); }
+  if(soKb&&days.some(d=>d.ex.some(e=>/halter/i.test(e.opts[0])))) notes.push("Onde o nome do exercício diz halter, use o seu kettlebell: o movimento é o mesmo.");
   if(tecnica(pf)) notes.push("Semanas 1 e 2: fase de técnica. Use cargas em que sobram 3–4 repetições e foque em aprender o movimento.");
   return {sk,split:sp.nome,por:sp.por,goal:G.nome,goal2:G2?G2.nome:null,days,cardio,notes,lift,vol,target,tWhy,freq,why,skills,rf,
     targetRange:range};
@@ -343,4 +386,4 @@ function sugerirCarga(ex,name,h,o){ o=o||{}; const inc=o.inc!=null?o.inc:incOf(e
 }
 const sessE1=sets=>Math.max(0,...sets.map(s=>e1rm(s.kg||0,s.reps||0,s.rpe)));
 const roundTo=(v,s)=>Math.round(v/s)*s;
-if(typeof module!=="undefined") module.exports={resultados,notaSUS,SUS,cicloSemana,CICLO,sugerirCarga,incOf,workSets,complexity,HAB,buildPlan,weeklyVolume,arrangeDays,sportLoad,regionOf,pickOpts,liftDays,splitFor,autoSplit,e1rm,sessE1,LIB,EXBYNAME,SPLITS,GOALS,MUSCLES,SPORTS,LOWER,UPPER,DOWN,beginner,tecnica};
+if(typeof module!=="undefined") module.exports={resultados,notaSUS,SUS,cicloSemana,CICLO,sugerirCarga,incOf,workSets,complexity,HAB,buildPlan,weeklyVolume,arrangeDays,sportLoad,regionOf,pickOpts,liftDays,splitFor,autoSplit,e1rm,sessE1,LIB,EXBYNAME,SPLITS,GOALS,MUSCLES,SPORTS,LOWER,UPPER,DOWN,beginner,tecnica,voltando,saltoDias,viavel,disponiveis,doEstilo,EQUIP,ESTILOS};

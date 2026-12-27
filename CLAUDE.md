@@ -15,8 +15,9 @@ Kora (core + cor, "coração" em latim) é um app de treino de musculação para
 - `src/charts.js` — Desempenho: mapa muscular, treinos/semana, dias de treino, volume semanal, equilíbrio muscular.
 - `src/corpo.js` — contornos anatômicos do boneco (gerado por `scripts/importar-corpo.mjs` a partir de react-native-body-highlighter, MIT; licença em `vendor/`). Não edite à mão.
 - `src/styles.css`, `src/shell.html` — estilo e casca da página.
-- `data/*.json` — base: `exercicios.json` (366 exercícios), `padroes.json`, `divisoes.json`, `objetivos.json`, `esportes.json`, `habilidades.json`, `evidencias.json` (45 evidências com DOI).
+- `data/*.json` — base: `exercicios.json` (366 exercícios), `padroes.json`, `divisoes.json`, `objetivos.json`, `esportes.json`, `habilidades.json`, `evidencias.json` (47 evidências com DOI).
 - `scripts/gerar-dicas.mjs` — gera a dica de execução de cada exercício (regras por família de movimento). Rode depois de adicionar exercícios.
+- `scripts/classificar-equipamento.mjs` — preenche `precisa` (equipamento) nos exercícios de casa. Rode depois de adicionar exercícios com local `casa`.
 - `scripts/importar-free-exercise-db.mjs` — importa exercícios do free-exercise-db (domínio público).
 
 ## Regras do motor (não quebrar)
@@ -27,6 +28,7 @@ Kora (core + cor, "coração" em latim) é um app de treino de musculação para
 5. Escolha do exercício: **dor vem antes de tudo** (nenhuma variação, prevenção ou nível troca um exercício seguro por um inseguro; com mais de uma dor, conta todas); local respeitado; sem repetir exercício no mesmo dia (se a única opção segura já está no treino, o exercício repetido sai); iniciante prefere variações estáveis e não faz menos de 6 reps nos compostos.
 8. Braço direto da regra de hipertrofia só em dia de tronco ou corpo inteiro, nunca no dia de pernas.
 6. Toda decisão grava `why: [{t, ev}]` com o id de uma evidência existente em `evidencias.json`.
+9. Equipamento em casa (`pf.equip`), estilo (`pf.estilo`) e volta gradual (`pf.retorno`) são opcionais: perfil sem esses campos gera exatamente o plano de antes. Estilo só reordena opções; dor, local, equipamento e nível vêm antes.
 7. Iniciante limitado a RPE 8; perna longe de esporte forte de pernas.
 
 ## Auditoria (qualidade do plano)

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.0 — 2026-12-27 · questionário que conhece melhor a pessoa
+- **Hoje × o que você quer:** o questionário pergunta quantos dias a pessoa se exercita hoje e quantos treinos de musculação faz. Salto de 3 dias ou mais vira um aviso para começar com menos e aumentar depois (convenção prática; o plano não muda sozinho).
+- **Volta gradual:** quem já treinou mas hoje quase não faz musculação começa com 2 semanas de esforço até 7, contadas do dia da resposta. Evidência nova `retorno` (Halonen 2024, conferida no PubMed): depois de 10 semanas parado, força e músculo voltaram rápido.
+- **O que você tem em casa:** halteres, kettlebell, elásticos, barra fixa, banco ou nada. O plano e as trocas só usam o que a pessoa tem (campo `precisa` em `exercicios.json`, gerado por `scripts/classificar-equipamento.mjs`). Falta de equipamento nunca troca um exercício seguro para a dor por um inseguro: o exercício sai. Exercícios só com o corpo usam 8–20 repetições.
+- **Estilo preferido:** máquinas e cabos, pesos livres, kettlebell ou funcional. Põe na frente os exercícios desse tipo; dor, local e nível continuam vindo antes.
+- **Níveis de experiência com descrição simples** e duas telas curtas de incentivo entre os blocos, sobre o que a pessoa respondeu (sem depoimentos). Só no primeiro questionário.
+- Quem já usa o Kora não muda de plano: os campos novos (`freqAtual`, `freqMusc`, `equip`, `estilo`, `retorno`) são opcionais no perfil.
 
 ## 0.18.0 — 2026-12-27 · identidade Pulso
 - **Nova identidade visual:** o creme com verde-oliva e Fraunces parecia app de nutrição. Agora o Kora é "Pulso": fundo noturno com gradiente roxo, vermelho-pulso e ciano, cartões de vidro, títulos em Space Grotesk e texto em Inter. Tema claro com as mesmas cores.

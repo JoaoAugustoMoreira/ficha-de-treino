@@ -210,6 +210,10 @@ function renderPlano(){ const pl=state.plan, sp=SPLITS[pl.sk], c=pl.cardio;
   $("#goTreino").onclick=()=>{ state.current=defaultTab(); render(); window.scrollTo({top:0}); }; }
 
 /* ---------- questionário ---------- */
+const Q_FREQ=[["0-1","0 a 1"],["2-3","2 a 3"],["4-5","4 a 5"],["6-7","6 a 7"]];
+const Q_EXP=[["nunca","Nunca treinei","Ou só experimentei algumas aulas"],["ate6","Iniciante","Menos de 6 meses de musculação"],["6a12","Intermediário","De 6 meses a 1 ano, já conheço os exercícios"],["mais1","Experiente","Mais de 1 ano treinando com regularidade"]];
+const Q_ESTILO=[["","Tanto faz","O Kora escolhe pelo seu nível"],["maquinas","Máquinas e cabos","Guiado e fácil de ajustar"],["livres","Pesos livres","Halteres e barra"],["kettlebell","Kettlebell","Balanço, agachamento e remada com kettlebell"],["funcional","Funcional","Um lado por vez, equilíbrio e peso do corpo"]];
+function chiplist(name,opts,sel){ return `<div class="qchips splitlist" data-name="${name}" data-multi="0">${opts.map(([v,t,s])=>`<button type="button" class="qc" data-v="${v}" aria-pressed="${String(sel)===v}"><b>${esc(t)}</b><small>${esc(s)}</small></button>`).join("")}</div>`; }
 const Q_OBJ=[["hipertrofia","Hipertrofia (ganhar músculo)"],["forca","Força"],["saude","Saúde e condicionamento cardiovascular"],["emagrecimento","Emagrecimento"],["misto","Um pouco de tudo"]];
 function chipset(name,opts,sel,multi){ return `<div class="qchips" data-name="${name}" data-multi="${multi?1:0}">${opts.map(([v,l])=>`<button type="button" class="qc" data-v="${v}" aria-pressed="${(multi?(sel||[]).map(String).includes(String(v)):String(sel)===String(v))}">${esc(l)}</button>`).join("")}</div>`; }
 function renderOnb(){
@@ -226,8 +230,10 @@ function renderOnb(){
     <label>Altura (cm)<input id="q-altura" inputmode="numeric" value="${esc(p.altura||"")}"></label></div>
     <p class="ql">Algum médico já pediu para você evitar exercício, ou você sente dor no peito, falta de ar desproporcional ou tontura ao se esforçar?</p>
     ${chipset("saudeQ",[["nao","Não"],["sim","Sim"]],p.saudeQ||"nao")}</article>
-  <article class="card q"><h3>2. Experiência</h3>${chipset("exp",[["nunca","Nunca treinei"],["ate6","Menos de 6 meses"],["6a12","6 a 12 meses"],["mais1","Mais de 1 ano"]],p.exp||"nunca")}
-    <label class="ql">Se já treinou: há quanto tempo parou?<input id="q-parado" value="${esc(p.parado||"")}" placeholder="ex.: 2 anos"></label></article>
+  <article class="card q"><h3>2. Experiência</h3><p class="ql">Quantos dias por semana você se exercita hoje?</p>${chipset("freqAtual",Q_FREQ,p.freqAtual||"")}
+    <p class="ql">Sua experiência com musculação</p>${chiplist("exp",Q_EXP,p.exp||"nunca")}
+    <div id="qMusc"><p class="ql">Quantos treinos de musculação você faz por semana hoje?</p>${chipset("freqMusc",Q_FREQ,p.freqMusc||"")}</div>
+    <label class="ql" id="qParado">Se parou, há quanto tempo?<input id="q-parado" value="${esc(p.parado||"")}" placeholder="ex.: 2 anos"></label></article>
   <article class="card q"><h3>3. Objetivo</h3><p class="ql">Principal</p>${chipset("objetivo",Q_OBJ,p.objetivo||"hipertrofia")}
     <p class="ql">Secundário (opcional)</p>${chipset("secundario",[["","Nenhum"]].concat(Q_OBJ.filter(x=>x[0]!=="misto")),p.secundario||"")}</article>
   <article class="card q"><h3>4. Disponibilidade</h3><p class="ql">Dias em que pode fazer musculação</p>${chipset("dias",[1,2,3,4,5,6,0].map(d=>[d,DOWN[d]]),p.dias||[1,3,5],true)}
@@ -237,7 +243,10 @@ function renderOnb(){
     <div class="qchips splitlist" data-name="divisao" data-multi="0"><button type="button" class="qc" data-v="auto" aria-pressed="${(p.divisao||"auto")==="auto"}"><b>Automático (recomendado)</b></button>${Object.entries(SPLITS).map(([k,v])=>`<button type="button" class="qc" data-v="${k}" aria-pressed="${p.divisao===k}"><b>${esc(v.nome)}</b><small>${esc(v.quando||"")}</small><small class="pc"><span class="pro">+</span> ${esc(v.pro||"")}</small><small class="pc"><span class="con">−</span> ${esc(v.contra||"")}</small></button>`).join("")}</div>
     <p class="note">${SPLIT_NOTE}</p>
     <div class="rd" id="splitHint"></div></article>
-  <article class="card q"><h3>5. Onde treina</h3>${chipset("local",[["completa","Academia completa"],["basica","Academia básica / de prédio"],["casa","Casa com halteres"]],p.local||"completa")}</article>
+  <article class="card q"><h3>5. Onde treina</h3>${chipset("local",[["completa","Academia completa"],["basica","Academia básica / de prédio"],["casa","Em casa"]],p.local||"completa")}
+    <div id="qEquip"><p class="ql">O que você tem em casa?</p>${chipset("equip",Object.entries(EQUIP),p.equip||(state.pf&&state.pf.local==="casa"?Object.keys(EQUIP):["halteres","elastico"]),true)}
+      <p class="note">Não tem nada? Desmarque tudo: o treino usa só o peso do corpo.</p></div>
+    <p class="ql">Que tipo de treino você prefere?</p>${chiplist("estilo",Q_ESTILO,p.estilo||"")}</article>
   <article class="card q"><h3>6. Outras atividades da semana</h3><p class="exnote">Pratica esporte ou luta? Informe os dias e a ficha evita treinar perna na véspera.</p>
     <div id="espList" class="col">${(p.esportes||[]).map((x,i)=>espRow(x,i)).join("")}</div>
     <button type="button" class="ghost" id="espAdd">＋ Adicionar atividade</button></article>
@@ -256,17 +265,32 @@ function renderOnb(){
     <p class="ql">Relógio ou pulseira</p>${chipset("wear",[["whoop","Whoop"],["garmin","Garmin"],["apple","Apple Watch"],["outro","Outro relógio"],["nenhum","Nenhum"]],p.wear||"nenhum")}</article>
   <div class="askrow wiznav"><button class="ghost" id="q-back" type="button">Voltar</button><button class="ckbtn" id="q-next" type="button">Continuar</button><button class="ckbtn" id="q-go" type="button">${state.pf?"Atualizar plano":"Gerar meu plano"}</button></div>
   ${state.pf?'<button class="link" id="q-cancel" type="button">Cancelar</button>':''}</div>`;
-  $("#day").onclick=e=>{ const b=e.target.closest(".qc"); if(b){ const g=b.parentElement; if(g.dataset.multi==="1") b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true"); else g.querySelectorAll(".qc").forEach(c=>c.setAttribute("aria-pressed",String(c===b))); splitHint(); return; }
+  $("#day").onclick=e=>{ const b=e.target.closest(".qc"); if(b){ const g=b.parentElement; if(g.dataset.multi==="1") b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true"); else g.querySelectorAll(".qc").forEach(c=>c.setAttribute("aria-pressed",String(c===b))); onbCond(); splitHint(); return; }
     const del=e.target.closest(".espdel"); if(del){ del.closest(".esprow").remove(); splitHint(); } };
   $("#day").onchange=e=>{ if(e.target.closest(".esprow")) splitHint(); };
   let espN=(p.esportes||[]).length; $("#espAdd").onclick=()=>{ $("#espList").insertAdjacentHTML("beforeend",espRow({},espN++)); };
-  splitHint(); wizard();
+  onbCond(); splitHint(); wizard();
   if($("#q-cancel")) $("#q-cancel").onclick=()=>{ state.editing=false; state.current="perfil"; render(); };
   $("#q-go").onclick=saveProfile; if($("#goGuia")) $("#goGuia").onclick=()=>{ state.onbDraft=readForm(); state.current="guia"; render(); window.scrollTo({top:0}); };
   if($("#onbImp")) $("#onbImp").onclick=()=>importBackup($("#onbBk").value);
 }
+/* perguntas que só aparecem quando fazem sentido */
+function onbCond(){ const novo=chipVal("exp")==="nunca", casa=chipVal("local")==="casa"; $("#qMusc").hidden=novo; $("#qParado").hidden=novo; $("#qEquip").hidden=!casa;
+  const m=$('.qchips[data-name="estilo"] [data-v="maquinas"]'); m.hidden=casa; if(casa&&m.getAttribute("aria-pressed")==="true"){ m.setAttribute("aria-pressed","false"); $('.qchips[data-name="estilo"] [data-v=""]').setAttribute("aria-pressed","true"); } }
+/* pausa curta entre as telas (só no 1º questionário): um retorno sobre o que a pessoa acabou de responder, sem depoimento nem promessa */
+function pausaTxt(st,pf){ const n=liftDays(pf), salto=saltoDias(pf);
+  if(st===0){
+    if(!beginner(pf)&&pf.freqMusc==="0-1") return {t:"O que você já treinou conta.",p:"Num estudo, quem parou 10 semanas recuperou força e músculo rápido e terminou igual a quem não parou. Suas 2 primeiras semanas serão mais leves, para voltar bem.",ev:"retorno"};
+    if(beginner(pf)) return {t:pf.exp==="nunca"?"Você não precisa saber nada para começar.":"Você já deu o primeiro passo.",p:"O plano começa com cargas leves e 2 semanas só para aprender os movimentos. No começo, poucas séries por semana já dão resultado.",ev:"volume"};
+    return {t:"Seu plano parte de onde você está.",p:"Quem já treina recebe mais séries por músculo e metas de carga ajustadas a cada treino.",ev:"volume"}; }
+  if(st===1){
+    if(salto) return {t:`${n} dias é um bom objetivo.`,p:`Hoje você treina ${salto.hoje.replace("-"," a ")} dias por semana. Começar com ${salto.comece} e aumentar depois de 3 ou 4 semanas costuma ser mais fácil de manter. Você decide.`,conv:true,voltar:"Mudar os dias"};
+    return {t:"Cabe na sua semana.",p:`${n} treinos de até ${pf.tempo} min, organizados em volta da sua rotina. Dá para ter bons ganhos mesmo com pouco tempo, priorizando os exercícios certos.`,ev:"tempo-eficiente"}; }
+  return null; }
+function pausaHtml(x){ const ev=DATA.evidencias.find(e=>e.id===x.ev); return `<article class="card pausa" id="wizPausa" tabindex="-1"><svg class="ecg" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 30H300"/><path pathLength="1" d="${ECG_D}"/></svg>
+  <h2>${esc(x.t)}</h2><p>${esc(x.p)}</p><p class="note">${x.conv?"Convenção prática, não regra de estudo.":ev?`Baseado em: ${esc(ev.tema.toLowerCase())} (evidência ${esc(ev.forca)}).`:""}</p>${x.voltar?`<button class="link" id="wizVoltar" type="button">${esc(x.voltar)}</button>`:""}</article>`; }
 function splitHint(){ const box=$("#splitHint"); if(!box) return;
-  const tmp={habilidades:chipVal("habilidades",true),sono:num(($("#q-sono")||{}).value),estresse:Number(chipVal("estresse"))||3,esportes:readSports(),exp:chipVal("exp"),dias:chipVal("dias",true).map(Number),divisao:chipVal("divisao"),objetivo:chipVal("objetivo")||"misto",tempo:Number(chipVal("tempo"))||60,local:chipVal("local")||"completa",prioridades:chipVal("prioridades",true),dores:chipVal("dores",true),inicio:todayISO()};
+  const tmp={habilidades:chipVal("habilidades",true),sono:num(($("#q-sono")||{}).value),estresse:Number(chipVal("estresse"))||3,esportes:readSports(),exp:chipVal("exp"),dias:chipVal("dias",true).map(Number),divisao:chipVal("divisao"),objetivo:chipVal("objetivo")||"misto",tempo:Number(chipVal("tempo"))||60,local:chipVal("local")||"completa",equip:chipVal("equip",true),estilo:chipVal("estilo"),prioridades:chipVal("prioridades",true),dores:chipVal("dores",true),inicio:todayISO()};
   if(tmp.dias.length<2){ box.textContent="Escolha pelo menos 2 dias para ver a divisão."; return; }
   const pl=buildPlan(tmp), sp=SPLITS[pl.sk], fr=pl.vol.f, big=["peito","costas","pernas","posterior","ombros"];
   const fq=big.map(m=>`${m} ${fr[m]}×`).join(" · "), low=big.filter(m=>fr[m]<2);
@@ -287,16 +311,20 @@ function wizard(){ const orig=$$("#day article.card.q"), nav=$(".wiznav"); orig.
   const cards=WIZORD.map(i=>orig[i]).filter(Boolean); cards.forEach((c,j)=>{ c.dataset.step=WIZSTEP[j]; nav.before(c); });
   const wrap=(els,title)=>{ const d=document.createElement("details"); d.className="gd"; d.innerHTML=`<summary>${title}</summary>`; els[0].before(d); els.forEach(e=>d.appendChild(e)); };
   wrap([orig[4]],"Escolher a divisão (opcional)"); wrap([orig[9],orig[10],orig[11]],"Mais ajustes: prioridades, sono, cardio, relógio");
-  const show=()=>{ const st=state.onbStep||0; cards.forEach(c=>{ (c.closest("details.gd")||c).hidden=Number(c.dataset.step)!==st; });
+  const show=()=>{ const st=state.onbStep||0; const pz=$("#wizPausa"); if(pz) pz.remove(); cards.forEach(c=>{ (c.closest("details.gd")||c).hidden=Number(c.dataset.step)!==st; });
     $("#wizN").textContent=`${st+1} de ${WIZ.length} · ${WIZ[st]}`; $("#wizBar").style.width=((st+1)/WIZ.length*100)+"%";
     $("#q-back").hidden=st===0; if($("#q-cancel")) $("#q-cancel").hidden=false; $("#q-next").hidden=st===WIZ.length-1; $("#q-go").hidden=st!==WIZ.length-1&&!state.pf; window.scrollTo({top:0}); };
-  $("#q-next").onclick=()=>{ if((state.onbStep||0)===1&&chipVal("dias",true).length<2){ setStatus("Escolha pelo menos 2 dias."); return; } state.onbStep=(state.onbStep||0)+1; show(); };
-  $("#q-back").onclick=()=>{ state.onbStep=Math.max(0,(state.onbStep||0)-1); show(); };
+  $("#q-next").onclick=()=>{ if((state.onbStep||0)===1&&chipVal("dias",true).length<2){ setStatus("Escolha pelo menos 2 dias."); return; } 
+    const st=state.onbStep||0, x=state.pf||$("#wizPausa")?null:pausaTxt(st,readForm());
+    if(!x){ state.onbStep=st+1; show(); return; }
+    cards.forEach(c=>{ (c.closest("details.gd")||c).hidden=true; }); nav.insertAdjacentHTML("beforebegin",pausaHtml(x)); $("#q-back").hidden=false;
+    if($("#wizVoltar")) $("#wizVoltar").onclick=show; window.scrollTo({top:0}); $("#wizPausa").focus({preventScroll:true}); };
+  $("#q-back").onclick=()=>{ if($("#wizPausa")){ show(); return; } state.onbStep=Math.max(0,(state.onbStep||0)-1); show(); };
   show(); }
 function chipVal(name,multi){ const g=$(`.qchips[data-name="${name}"]`); const on=[...g.querySelectorAll('.qc[aria-pressed="true"]')].map(b=>b.dataset.v); return multi?on:(on[0]??""); }
 function readForm(){
   const v=id=>$("#q-"+id).value.trim();
-  return Object.assign({},state.pf||{},{type:"perfil",nome:v("nome"),idade:v("idade"),peso:num(v("peso"))||null,altura:v("altura"),saudeQ:chipVal("saudeQ"),exp:chipVal("exp"),parado:v("parado"),
+  return Object.assign({},state.pf||{},{type:"perfil",nome:v("nome"),idade:v("idade"),peso:num(v("peso"))||null,altura:v("altura"),saudeQ:chipVal("saudeQ"),exp:chipVal("exp"),parado:v("parado"),freqAtual:chipVal("freqAtual"),freqMusc:chipVal("exp")==="nunca"?"":chipVal("freqMusc"),estilo:chipVal("estilo"),...(chipVal("local")==="casa"?{equip:chipVal("equip",true)}:{}),
     objetivo:chipVal("objetivo")||"misto",secundario:chipVal("secundario"),dias:chipVal("dias",true).map(Number),horario:v("horario"),tempo:Number(chipVal("tempo"))||60,local:chipVal("local")||"completa",
     esportes:readSports(),dores:chipVal("dores",true),doresTxt:v("doresTxt"),prioridades:chipVal("prioridades",true),habilidades:chipVal("habilidades",true),evitar:v("evitar"),trabalho:v("trabalho"),sono:num(v("sono"))||null,
     estresse:Number(chipVal("estresse"))||3,volume:chipVal("volume")||"padrao",divisao:chipVal("divisao")||"auto",cardio:chipVal("cardio")||"sim",cardioMods:chipVal("cardioMods",true),wear:chipVal("wear")||"nenhum",ts:Date.now()}); }
@@ -305,6 +333,8 @@ async function saveProfile(){
   if(pf.dias.length<2){ setStatus("Escolha pelo menos 2 dias."); window.scrollTo({top:document.querySelector('[data-name="dias"]').getBoundingClientRect().top+scrollY-120}); return; }
   if(pf.secundario===pf.objetivo) pf.secundario="";
   if(!pf.inicio) pf.inicio=todayISO();
+  /* 2 semanas de volta gradual contam do dia em que a pessoa disse que quase não faz musculação */
+  if(pf.freqMusc==="0-1"&&(!state.pf||state.pf.freqMusc!=="0-1")) pf.retorno=todayISO();
   const old=state.pf; state.pf=pf; state.plan=withExtras(buildPlan(pf)); state.editing=false;
   try{ await store.put("perfil",pf); setStatus(old?"Plano atualizado.":"Plano criado. Bom treino!"); }catch(e){ setStatus("Não consegui salvar o perfil. Tente de novo."); }
   state.current=old?"inicio":"plano"; render(); window.scrollTo({top:0});
@@ -345,7 +375,7 @@ function withExtras(plan){ const pf=state.pf, X=(state.prefs&&state.prefs.extra)
   plan.vol=weeklyVolume(plan.days); return plan; }
 const normTxt=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 async function saveExtras(msg){ state.plan=withExtras(buildPlan(state.pf)); renderDay(); setStatus(msg); try{ await store.put("prefs",state.prefs); }catch(e){ setStatus("Mudou só nesta tela: não consegui salvar."); } }
-function openAdd(d,btn,after){ const sh=$("#sheet"), loc=state.pf.local||"completa", can=AVAIL[loc]||AVAIL.completa; let sets=3;
+function openAdd(d,btn,after){ const sh=$("#sheet"), can=disponiveis(state.pf); let sets=3;
   const ref=after&&d.ex.find(e=>e.id===after); $("#sheetT").textContent=ref?`Adicionar depois de ${chosen(ref)}`:"Adicionar exercício";
   $("#sheetL").innerHTML=`<input id="addQ" class="addq" type="search" placeholder="Buscar: supino, voador, rosca…" aria-label="Buscar exercício" autocomplete="off">
     <div class="addsets"><span>Séries</span>${[2,3,4].map(n=>`<button type="button" class="qc" data-n="${n}" aria-pressed="${n===sets}">${n}</button>`).join("")}</div>
