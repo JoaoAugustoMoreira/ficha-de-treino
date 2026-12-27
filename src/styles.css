@@ -699,3 +699,5 @@ h1 .tagline{color:var(--muted)}
 .card.pausa p{margin:0;max-width:40ch;line-height:1.5}
 .card.pausa .ecg{max-width:260px}
 #qMusc,#qEquip{display:flex;flex-direction:column;gap:10px} #qMusc .ql,#qEquip .ql{margin-top:4px}
+.card.koranosave{border-color:var(--warn);background:var(--warn-soft)}
+.card.koranosave .exname{color:var(--warn)}
