@@ -1,5 +1,11 @@
 # Changelog
 
+
+## 0.18.0 — 2026-12-27 · identidade Pulso
+- **Nova identidade visual:** o creme com verde-oliva e Fraunces parecia app de nutrição. Agora o Kora é "Pulso": fundo noturno com gradiente roxo, vermelho-pulso e ciano, cartões de vidro, títulos em Space Grotesk e texto em Inter. Tema claro com as mesmas cores.
+- **Logo:** o K desenhado por um traço de ECG (Kora vem de *cor*, coração em latim).
+- **Cartão "Seu pulso" na tela inicial:** você informa a frequência cardíaca de repouso e o coração bate nesse ritmo, com o traçado de ECG. A FC fica salva no perfil. Para quando o celular pede menos movimento.
+
 ## 0.17.1 — 2026-10-22 · pendências da auditoria
 - **Todas as 46 evidências com DOI**, conferidos no PubMed: RPE (Zourdos 2016, Halperin 2022), variação (Kassiano 2022), 4×4 (Helgerud 2007), proteína (Morton 2018, Schoenfeld & Aragon 2018), VFC (Manresa-Rocamora 2021, Düking 2021), potência (Markovic 2007, Slimani 2016), aquecimento (Fradkin 2010, Behm 2016), recuperação (Craven 2022, Stults-Kolehmainen 2012), séries por treino (Schoenfeld 2019) e OMS 2020 (Bull et al., BJSM). Corrigida a revista de Fradkin 2010 (J Strength Cond Res). Teste novo: toda evidência precisa de DOI.
 - **Corpo inteiro C** ganhou a dobradiça de quadril como opção: em treinos curtos de 3 dias o posterior ficava só com o dia B. Planos com erro na auditoria: 1,7% → 1,0% (catraca atualizada).

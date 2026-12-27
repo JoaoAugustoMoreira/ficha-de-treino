@@ -144,6 +144,17 @@ function localWarn(){ return store.mode==="local"?`<details class="card koraloca
   <p>De vez em quando, guarde uma cópia: se precisar trocar de aparelho, é só colar em "Já usei o Kora em outro lugar".</p>
   <div class="askrow"><button class="ckbtn" id="bkCopy" type="button">Copiar backup</button></div>
   <p class="note">Para salvar na sua conta Claude (em qualquer aparelho), peça ao João um convite por e-mail para o Kora.</p></div></details>`:""; }
+/* cartão do pulso (identidade Pulso): coração batendo na FC de repouso informada + traçado de ECG */
+const ECG_D="M0 30H38Q44 23 50 30H60L64 34L70 5L76 43L80 30H96Q106 17 116 30H188Q194 23 200 30H210L214 34L220 5L226 43L230 30H246Q256 17 266 30H300";
+function pulseCard(){ const f=state.pf&&state.pf.fcr; const bpm=f||60; const beat=(60/bpm).toFixed(3);
+  return `<article class="card pulse" style="--beat:${beat}s"><div class="pz-l"><span class="kick">Seu pulso</span>
+    <b class="pz-big">${f?bpm:"—"}<small>bpm</small></b><small class="note">${f?"Frequência cardíaca de repouso. Quanto mais o cardio funciona, mais ela cai.":"Informe a sua frequência cardíaca de repouso (relógio ou 1 min contando o pulso ao acordar)."}</small>
+    <label class="pz-in" for="pzFc">FC de repouso<input id="pzFc" inputmode="numeric" placeholder="60" value="${f||""}" aria-label="Frequência cardíaca de repouso em bpm"></label></div>
+    <svg class="heart" viewBox="0 0 120 112" role="img" aria-label="Coração batendo a ${bpm} batimentos por minuto"><defs><radialGradient id="kHg" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#ff8aa1"/><stop offset=".55" stop-color="#ff3b5c"/><stop offset="1" stop-color="#9f1239"/></radialGradient></defs>
+      <g class="beat"><path d="M47 21c-2-9 3-16 9-19M64 19c2-8 8-14 15-14" stroke="#ff3b5c" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/>
+      <path d="M60 104C30 84 8 64 8 40 8 25 19 14 34 14c11 0 20 6 26 15 6-9 15-15 26-15 15 0 26 11 26 26 0 24-22 44-52 64z" fill="url(#kHg)"/>
+      <path d="M29 30c-6 4-9 10-9 17" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" fill="none"/></g></svg>
+    <svg class="ecg" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 30H300"/><path pathLength="1" d="${ECG_D}"/></svg></article>`; }
 function renderHome(){ const pl=state.plan, pf=state.pf, today=todayISO(), t=new Date().getDay();
   const d=pl.days.find(x=>x.dow.includes(t)), cardioToday=pl.cardio.n&&pl.cardio.dias.includes(t);
   const lifts=state.sessions.filter(s=>s.ex&&Object.keys(s.ex).length);
@@ -165,6 +176,7 @@ function renderHome(){ const pl=state.plan, pf=state.pf, today=todayISO(), t=new
   let streak=0; { let w=wk; for(let k=0;k<52;k++){ const dd=new Date(w+"T12:00:00"); dd.setDate(dd.getDate()-7); w=isoLocal(dd); const n=lifts.filter(s=>weekStart(s.date)===w).length; if(n>=pl.lift) streak++; else break; } }
   const since=isoDaysAgo(6), v7=lifts.length?setsByMuscle(lifts.filter(s=>s.date>=since)):((pl.vol&&pl.vol.v)||{}); const frac={}; MUSCLES.forEach(m=>frac[m]=(v7[m]||0)/((pl.target||{})[m]||1));
   $("#day").innerHTML=`<div class="col"><div class="hello"><h2>${hi}${pf.nome?", "+esc(pf.nome.split(" ")[0]):""}</h2><p class="note">${esc(dataTxt.charAt(0).toUpperCase()+dataTxt.slice(1))} · ${esc(SPLITS[pl.sk].nome.split(" (")[0])}</p></div>${localWarn()}${susHtml()}${(()=>{ const c=cicloSemana(pf,today); return deloadAtivo()?`<p class="banner dl"><b>Semana leve planejada</b> (semana ${c.semana}): treinos com metade das séries e esforço 6.</p>`:c.semana>0?`<p class="note">Semana ${c.semana} · semana leve daqui a ${c.falta} semana${c.falta>1?"s":""}</p>`:""; })()}
+    ${pulseCard()}
     ${hero}
     <div class="wstrip">${strip}</div>
     <div class="kpis"><div class="kpi"><b>${thisW.length}/${pl.lift}</b><span>treinos na semana</span></div><div class="kpi"><b>${vol?kfmt(vol):"0"}</b><span>volume na semana</span></div><div class="kpi"><b>${streak}</b><span>semana${streak===1?"":"s"} seguida${streak===1?"":"s"} na meta</span></div></div>
@@ -178,6 +190,8 @@ function renderHome(){ const pl=state.plan, pf=state.pf, today=todayISO(), t=new
     </div></div>`;
   $$("#day [data-go]").forEach(b=>b.onclick=()=>{ state.current=b.dataset.go; state.leve=deloadAtivo(); render(); window.scrollTo({top:0}); });   if($("#bkCopy")) $("#bkCopy").onclick=copyBackup;
   bindSus();
+  const fi=$("#pzFc"); if(fi) fi.onchange=async()=>{ const v=Math.round(Number(String(fi.value).replace(",","."))); if(!(v>=30&&v<=110)){ setStatus("A FC de repouso fica entre 30 e 110 bpm."); return; }
+    state.pf=Object.assign({},state.pf,{fcr:v}); try{ await store.put("perfil",state.pf); setStatus("FC de repouso salva."); }catch(e){ setStatus("Não consegui salvar."); } renderHome(); };
 }
 function renderPlano(){ const pl=state.plan, sp=SPLITS[pl.sk], c=pl.cardio;
   $("#day").innerHTML=`<div class="col"><div class="dayhead"><div><h2>Seu plano está pronto</h2><p class="meta">${esc(sp.nome)} · ${pl.lift} dias por semana</p></div></div>

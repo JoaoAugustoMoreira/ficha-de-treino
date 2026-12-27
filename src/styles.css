@@ -610,7 +610,7 @@ header h1 .tagline{font:400 12.5px/1.2 var(--body);letter-spacing:0;color:var(--
 .sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}
 .sheet-bg{position:absolute;inset:0;background:rgba(20,24,16,.45)}
 .sheet-in{position:relative;width:100%;max-width:640px;max-height:80vh;overflow:auto;background:var(--surface);border-radius:22px 22px 0 0;padding:18px 16px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
-.sheet-in h3{margin:0 0 4px;font:600 21px/1.15 "Fraunces",Georgia,serif;color:var(--accent)}
+.sheet-in h3{margin:0 0 4px;font:600 21px/1.15 var(--display);color:var(--accent)}
 .sheetl{display:flex;flex-direction:column;gap:8px}
 .sopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;font:600 16px var(--body);color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer}
 .sopt .syn{font:400 12.5px var(--body);color:var(--muted)}
@@ -631,3 +631,64 @@ details>summary{padding-block:10px;margin-block:-4px}
 .rpeh{min-height:32px}
 .toggle{min-height:44px}
 .rx.bis{color:var(--accent);font-weight:600;margin-top:2px}
+
+/* ---------- identidade Pulso (0.18): noite, pulso e ECG. Kora = cor, coração ---------- */
+:root:not([data-theme="light"]){
+  --bg:#0b0919; --surface:rgba(255,255,255,.05); --surface-2:rgba(255,255,255,.08); --line:rgba(255,255,255,.10); --fg:#f4f3ff; --muted:#a9abcf;
+  --accent:#ff3b5c; --accent-soft:rgba(255,59,92,.16); --on-accent:#ffffff; --butter:rgba(255,255,255,.05); --cyan:#22d3ee; --violet:#8b5cf6;
+  --ok:#34d399; --ok-soft:rgba(52,211,153,.15); --warn:#fbbf24; --warn-soft:rgba(251,191,36,.14); --plate-red:#ff3b5c; --shadow:none;
+  --body-base:#1c1932; --body-mus:#2b2649; --body-line:#3b3563;
+  --glow:0 0 0 1px rgba(255,255,255,.05),0 12px 40px rgba(18,8,60,.45);
+  --page:radial-gradient(120% 60% at 50% -8%,#26175a 0%,#0e0b22 46%,#07060f 100%);
+  --grad:linear-gradient(135deg,#ff3b5c 0%,#ff5fa2 100%); --grad2:linear-gradient(90deg,#8b5cf6,#22d3ee);
+  color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#f6f5fc; --surface:#ffffff; --surface-2:#efedf8; --line:#e2dff0; --fg:#14112a; --muted:#5e5b7d;
+  --accent:#e11d48; --accent-soft:#fde4ea; --on-accent:#ffffff; --butter:#f4f2fb; --cyan:#0e7490; --violet:#6d28d9;
+  --ok:#047857; --ok-soft:#dcf5ea; --warn:#b45309; --warn-soft:#fdf0d8; --plate-red:#e11d48; --shadow:none;
+  --body-base:#e8e5f4; --body-mus:#d8d3ec; --body-line:#c3bddc;
+  --glow:0 1px 2px rgba(20,10,60,.05),0 8px 24px rgba(20,10,60,.07);
+  --page:radial-gradient(120% 60% at 50% -8%,#e9e3ff 0%,#f6f5fc 55%);
+  --grad:linear-gradient(135deg,#e11d48 0%,#db2777 100%); --grad2:linear-gradient(90deg,#6d28d9,#0e7490);
+  color-scheme:light}
+:root{--display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Inter",system-ui,sans-serif}
+body{background:var(--page) fixed,var(--bg);color:var(--fg);font-family:var(--body)}
+body::before{background:var(--bg)}
+.nav{background:linear-gradient(var(--bg) 70%,transparent)}
+h1,h2,h3,.dayhead h2,.exname,.q h3,.an h3,.hx h3,.hello h2,.card.tile b,.kpi b,.tab b,.sheet-in h3{font-family:var(--display);text-transform:none;letter-spacing:-.02em}
+.sheet-in h3{color:var(--fg)}
+.card,.card.tile,.kpi,details.card,.esprow{background:var(--surface);border:1px solid var(--line);box-shadow:var(--glow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:20px}
+.card.hero{border-color:rgba(255,59,92,.45)} .card.hero.dayoff{background:var(--surface);border-color:var(--line)}
+.tab{background:var(--surface);border:1px solid var(--line);box-shadow:none}
+.tab[aria-selected="true"],.segb[aria-pressed="true"],.chip[aria-pressed="true"],.okb[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#fff}
+.btn,.ckbtn{background:var(--grad);color:#fff;border:0;box-shadow:0 8px 24px rgba(255,59,92,.28)}
+.ghost{border-color:var(--accent);color:var(--accent)}
+input,select,textarea,.sets input,.cgrid input,.ckgrid input,.ckrow input,.addq,.espmod{background:var(--surface-2);border-color:var(--line);color:var(--fg)}
+.sheet-in{background:var(--bg);border:1px solid var(--line)}
+.sheet-bg{background:rgba(5,4,12,.6)}
+.card.tile .ti{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(255,59,92,.3)}
+.wday.now i{background:var(--grad);border-color:transparent;color:#fff}
+.wday.plan i{border-color:var(--accent)}
+.prog .bar i,.bar-row .bt span{background:var(--grad2)}
+.kick{color:var(--accent)}
+/* logo: o K desenhado por um traço de ECG */
+header::before{content:"";width:40px;height:40px;border-radius:12px;box-shadow:none;background:var(--grad) center/100% no-repeat;
+  -webkit-mask:none;mask:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 22h7l2-4 2 7 2-19v28M16 20l11-12M16 20l11 12h10' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),var(--grad)}
+h1{color:var(--fg)}
+h1 .tagline{color:var(--muted)}
+/* cartão do pulso: coração batendo na FC de repouso + traçado de ECG */
+.card.pulse{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:6px 12px;align-items:center;padding:18px;
+  background:radial-gradient(90% 120% at 85% 20%,rgba(255,59,92,.22),transparent 60%),var(--surface)}
+.pz-l{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pz-big{font:700 54px/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pz-big small{font:500 16px var(--body);color:var(--muted);letter-spacing:0;margin-left:4px}
+.pz-in{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.pz-in input{width:72px;font:600 16px var(--body);padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg)}
+.heart{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 28px rgba(255,59,92,.55))}
+.heart .beat{transform-origin:50% 55%;transform-box:fill-box;animation:beat var(--beat,1s) ease-in-out infinite}
+.ecg{grid-column:1/-1;width:100%;height:46px;overflow:visible}
+.ecg path{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:trace calc(var(--beat,1s)*2) linear infinite;filter:drop-shadow(0 0 6px rgba(255,59,92,.7))}
+.ecg .base{stroke:var(--line);animation:none;stroke-dasharray:none;stroke-dashoffset:0;filter:none}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.07)}28%{transform:scale(1)}42%{transform:scale(1.035)}56%{transform:scale(1)}}
+@keyframes trace{0%{stroke-dashoffset:1;opacity:1}80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@media (prefers-reduced-motion:reduce){.heart .beat,.ecg path{animation:none;stroke-dashoffset:0}}

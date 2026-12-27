@@ -37,7 +37,7 @@ Kora (core + cor, "coração" em latim) é um app de treino de musculação para
 ## Regras de conteúdo
 - Toda afirmação científica nova precisa de fonte verificada (PubMed, com DOI) em `evidencias.json`. Marque como "convenção prática" o que for costume e não evidência, e como "extrapolação" o que vier de outra população ou esporte.
 - Público leigo: textos curtos, diretos, sem jargão; RPE sempre explicado.
-- Visual: creme e verde-oliva, títulos em Fraunces, texto e números em Inter, cartões contornados. Sem "cara de arcade".
+- Visual "Pulso": fundo noturno (gradiente roxo-escuro), vermelho-pulso #ff3b5c + ciano, cartões de vidro, títulos em Space Grotesk, texto e números em Inter; tema claro equivalente. Coração e ECG são a marca (Kora = cor, coração). Animações param com prefers-reduced-motion.
 - Não copiar arte, textos ou marcas de outros apps (ex.: GRIPT).
 
 ## Versões e entrega
