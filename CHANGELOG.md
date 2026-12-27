@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.20.0 — 2026-12-27 · Kora na web, com conta própria
+- **Site com cadastro:** e-mail e senha (Google quando for configurado), senha nova por e-mail, e a ficha abre em qualquer aparelho. Não precisa de conta Claude.
+- **Sem internet:** o treino fica guardado no aparelho e sobe quando a conexão volta. O app instalado abre offline.
+- **Layout de aplicativo:** menu embaixo no celular e no tablet, na lateral no computador, com exercícios e gráficos em duas colunas em telas largas.
+- **Privacidade (LGPD):** consentimento separado para dados de saúde, política e termos, baixar os dados e apagar a conta.
+- **Menu ⋯ do treino** saía da tela em celulares pequenos quando o nome do dia era comprido. Corrigido também no artifact.
+- O artifact do claude.ai continua igual e no mesmo link.
+
 ## 0.19.2 — 2026-12-27 · backup inteiro e erro com a causa certa
 - **Importar backup no modo local:** para quem já tinha perfil, o último treino importado aparecia na tela, mas podia não ser gravado e sumia ao reabrir. Agora entra na lista antes de gravar.
 - **Mensagem de erro:** no modo local, treino, perfil ou backup que não foi gravado dizia "Verifique a conexão". Agora diz que o problema é o navegador e o que fazer.

@@ -77,11 +77,13 @@ const KORA_WEB=(()=>{
     let dono=null; try{ dono=(JSON.parse(lsGet(NUVEM_CACHE)||lsGet(NUVEM_FILA)||"null")||{}).uid; }catch(e){}
     if(dono!==uid){ const a=lsGet(ACEITE); limparAparelho(); if(a===uid+":"+TERMOS) lsSet(ACEITE,a); }
     await garantirAceite();
-    nuvem=criarNuvem(sb,uid,{avisar:t=>setStatus(t)});
+    nuvem=criarNuvem(sb,uid,{avisar:t=>setStatus(t),mudou:rede}); rede(nuvem.pendentes());
     addEventListener("online",()=>{ if(nuvem.pendentes()) nuvem.enviar().then(x=>{ if(x.ok) setStatus("Conexão de volta: tudo enviado."); }); });
     setInterval(()=>{ if(nuvem.pendentes()&&navigator.onLine) nuvem.enviar(); },30000);
     sb.auth.onAuthStateChange(ev=>{ if(ev==="SIGNED_OUT"&&!saindo) location.reload(); });
     mostrar(false); return {db:nuvem,uid}; }
+  /* aviso fixo enquanto houver algo esperando a internet */
+  function rede(n){ let r=document.getElementById("rede"); if(!n){ if(r) r.remove(); return; } if(!r){ r=document.createElement("p"); r.id="rede"; r.setAttribute("role","status"); document.querySelector(".wrap>header").append(r); } r.textContent="Sem internet: guardado aqui, envio depois"; }
   async function sair(direto){ if(nuvem&&!direto){ await nuvem.enviar(); if(nuvem.pendentes()){ setStatus("Há treinos esperando a internet. Conecte-se antes de sair, para não perder nada."); return; } }
     saindo=true; try{ await sb.auth.signOut({scope:"local"}); }catch(e){} try{ localStorage.removeItem(SESSAO); }catch(e){} limparAparelho(); location.replace(casa()); }
 

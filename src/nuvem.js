@@ -3,7 +3,7 @@
    Sem internet, o app abre com a cópia guardada aqui. Cópia e fila levam o dono (uid): nunca passam de uma conta para outra. */
 const NUVEM_CACHE="kora-cache", NUVEM_FILA="kora-fila";
 function criarNuvem(sb,uid,o){
-  o=o||{}; const ls=o.armazem||localStorage, avisar=o.avisar||(()=>{});
+  o=o||{}; const ls=o.armazem||localStorage, avisar=o.avisar||(()=>{}), mudou=o.mudou||(()=>{}), prazo=o.prazo||4000;
   const ler=k=>{ try{ const v=JSON.parse(ls.getItem(k)||"null"); return v&&v.uid===uid?v.d:null; }catch(e){ return null; } };
   const gravar=(k,d)=>{ try{ ls.setItem(k,JSON.stringify({uid,d})); return true; }catch(e){ return false; } };
   let cache=ler(NUVEM_CACHE), fila=ler(NUVEM_FILA)||{}, saindo=null;
@@ -18,9 +18,11 @@ function criarNuvem(sb,uid,o){
         if(r.error&&passageiro(r)) return {rede:true,recusados};
         if(r.error) recusados[id]=r.error; else { cache=cache||{}; if(x.v===null) delete cache[id]; else cache[id]=x.v; gravar(NUVEM_CACHE,cache); }
         /* mudou enquanto enviava? fica na fila com o valor novo */
-        if(fila[id]===x){ delete fila[id]; gravar(NUVEM_FILA,fila); } } })().finally(()=>{ saindo=null; }); return saindo; }
+        if(fila[id]===x){ delete fila[id]; gravar(NUVEM_FILA,fila); } } })().finally(()=>{ saindo=null; mudou(Object.keys(fila).length); }); return saindo; }
   async function por(id,v){ fila[id]={v}; const guardou=gravar(NUVEM_FILA,fila);
-    let r=await enviar(); if(!r.rede&&fila[id]) r=await enviar();
+    /* sinal fraco: com o dado já guardado aqui, a tela não espera mais que alguns segundos; o envio segue por trás */
+    const mandar=async()=>{ let r=await enviar(); if(!r.rede&&fila[id]) r=await enviar(); return r; };
+    let t; const r=guardou?await Promise.race([mandar(),new Promise(k=>{ t=setTimeout(()=>k({rede:true,recusados:{}}),prazo); })]):await mandar(); clearTimeout(t);
     if(r.recusados[id]) throw r.recusados[id];
     if(r.rede){ if(!guardou) throw new Error("sem rede e sem espaço neste aparelho"); avisar("Sem internet: guardado neste aparelho. Envio quando a conexão voltar."); } }
   async function buscar(){ await enviar(); const novo={};

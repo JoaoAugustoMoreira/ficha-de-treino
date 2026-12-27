@@ -8,6 +8,13 @@ Kora (core + cor, "coração" em latim) é um app de treino de musculação para
 - `npm run auditar` — audita 2.000 perfis contra `auditoria/referencias.json` e escreve `auditoria/relatorio.md`. Rode depois de mudar o motor ou os dados.
 - Abrir `index.html` no navegador funciona sem servidor (dados ficam no localStorage).
 
+## Versão web (site com conta própria)
+- `npm run web` — gera `publico/` e serve em http://localhost:5192 com um Supabase de mentira no navegador (`web/dev/`); `-- --real` usa o projeto de verdade.
+- `scripts/build-web.mjs` junta o mesmo motor e interface com `src/nuvem.js` (dados na conta + fila offline), `src/web.js` (login, consentimento, conta) e `src/web.css`. Em `app.js`, `WEB` é null fora do site: o que for só da web fica atrás dele.
+- Banco: Supabase `kora` (`kejorukyauqfrztasvmr`), SQL em `banco/`. Tabela `docs` com os mesmos ids do artifact; RLS por conta. Mudou o banco? Novo arquivo em `banco/`, nunca editar o antigo. Só a chave pública entra no código.
+- Mudou o texto de privacidade ou termos de forma relevante? Suba `TERMOS` em `web.js` para pedir o aceite de novo.
+- A CSP (`vercel.json`) proíbe script e `onclick=` na página.
+
 ## Estrutura
 - `src/engine.js` — motor sem DOM: gera o plano (`buildPlan`) a partir do perfil. Testado em `tests/`.
 - Progressão de carga: `sugerirCarga` e `workSets` no `engine.js` (testes em `tests/progressao.test.mjs`). Nunca coloque regra de progressão na interface.

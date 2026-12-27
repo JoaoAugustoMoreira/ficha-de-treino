@@ -34,7 +34,7 @@ const store={mode:"local",db:null,uid:null,lsOk:true,
       const o={sessions:[],checkins:[],pf:null,prefs:null,draft:null,bak:null,analysis:null};
       snap.docs.forEach(d=>{ const v=d.data(); if(!v) return; if(d.id==="perfil") o.pf=v; else if(d.id==="prefs") o.prefs=v; else if(d.id==="rascunho") o.draft=v; else if(d.id==="rascunho_bak") o.bak=v; else if(d.id==="analise") o.analysis=v; else if(d.id.startsWith("an_")) (o.anHist=o.anHist||[]).push(v); else if(v.type==="session") o.sessions.push(v); else if(v.type==="checkin") o.checkins.push(v); });
       /* migração: o que estava só neste navegador (modo local) sobe para a conta, sem apagar nada */
-      const L=this.local(); try{
+      const L=WEB?{}:this.local(); try{ /* na web a cópia do aparelho é da nuvem.js; subir a daqui ressuscitaria o que foi apagado em outro aparelho */
         const ids=new Set(o.sessions.map(x=>x.ts)); for(const x of (L.sessions||[])){ if(x&&x.type==="session"&&!ids.has(x.ts)){ await this.col().doc("s_"+x.ts).set(x); o.sessions.push(x); this.migrated=(this.migrated||0)+1; } }
         const wk=new Set(o.checkins.map(x=>x.week)); for(const x of (L.checkins||[])){ if(x&&x.week&&!wk.has(x.week)){ await this.col().doc("ck_"+x.week).set(x); o.checkins.push(x); } }
         if(!o.pf&&L.pf){ await this.col().doc("perfil").set(L.pf); o.pf=L.pf; this.migrated=this.migrated||1; }
@@ -42,7 +42,7 @@ const store={mode:"local",db:null,uid:null,lsOk:true,
       }catch(e){}
       return o; }
     return this.local(); },
-  saveLocal(){ try{ const t=JSON.stringify({sessions:state.sessions,checkins:state.checkins,pf:state.pf,prefs:state.prefs,analysis:state.analysis}); localStorage.setItem(LS,t); return localStorage.getItem(LS)===t; }catch(e){ return false; } },
+  saveLocal(){ if(WEB) return true; try{ const t=JSON.stringify({sessions:state.sessions,checkins:state.checkins,pf:state.pf,prefs:state.prefs,analysis:state.analysis}); localStorage.setItem(LS,t); return localStorage.getItem(LS)===t; }catch(e){ return false; } },
   /* na conta, também guarda uma cópia neste aparelho (serve de reserva e de backup) */
   /* no modo local, gravação que não pegou é erro (a tela mostra "não consegui salvar"), nunca sucesso silencioso */
   async put(id,v){ if(this.mode==="db"){ await this.col().doc(id).set(v); this.saveLocal(); return; } if(!this.saveLocal()) throw new Error("local"); },

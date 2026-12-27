@@ -58,7 +58,7 @@
 .entmsg{margin:0;padding:12px 14px;border-radius:14px;background:var(--warn-soft);color:var(--warn);font-size:14.5px;line-height:1.4}
 .entmsg.ok{background:var(--ok-soft);color:var(--ok)}
 .legal{text-align:center;font-size:13.5px;color:var(--muted)} .web a{color:var(--accent)} .web a.ckbtn{color:#fff}
-@media (max-width:899px){.ent-b{order:-1}.ent{gap:20px}.ent:has(.forma){grid-template-areas:"t" "f" "x"}.ent-a{display:contents}.ent-a>*{order:2}.ent-a>.marca{order:-4}.ent-a>h1{order:-3}.ent-a>.lead{order:-2}}
+@media (max-width:899px){.ent .ecg{display:none}.ent-b{order:-1}.ent{gap:20px}.ent:has(.forma){grid-template-areas:"t" "f" "x"}.ent-a{display:contents}.ent-a>*{order:2}.ent-a>.marca{order:-4}.ent-a>h1{order:-3}.ent-a>.lead{order:-2}}
 @media (min-width:900px){.ent{grid-template-columns:minmax(0,1.15fr) minmax(360px,420px);gap:64px;align-items:center;min-height:100dvh;align-content:center}}
 
 /* conta */
@@ -91,3 +91,29 @@
 /* páginas de texto (termos e privacidade) */
 .texto{max-width:680px;margin:0 auto;padding:28px 20px 64px;font-size:16.5px;line-height:1.6}
 .texto h1{font:700 34px/1.1 var(--display);letter-spacing:-.03em;text-transform:none;margin:12px 0 4px} .texto h2{font:600 20px/1.25 var(--display);margin:28px 0 6px} .texto p{margin:0 0 10px} .texto li{margin:6px 0}
+
+/* larguras de dentro: cartões curtos em duas colunas, texto e formulário em largura de leitura */
+@media (min-width:700px){
+  .web #day>.col:has(>.ex){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+  .web #day>.col:has(>.ex)>*{grid-column:1/-1}
+  .web #day>.col>.ex{grid-column:auto!important}
+  .web #day>.col:has(.wizhead),.web #day>.col:has(>.gd):not(:has(>.ex,>.perf)){max-width:760px;margin-inline:auto}
+}
+@media (min-width:1000px){.web #day>.col:has(.wizhead),.web #day>.col:has(>.gd):not(:has(>.ex,>.perf)){margin-inline:0}
+  .web:has(.wizhead) .save .in{max-width:760px}}
+#rede{flex-basis:100%;margin:8px 0 0;padding:8px 12px;border-radius:12px;background:var(--warn-soft);color:var(--warn);font-size:13.5px;line-height:1.35}
+.web details.card:not([open]){display:block;padding-block:12px}
+@media (min-width:700px){
+  .web #day>.col:has(>.perf){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:none}
+  .web #day>.col:has(>.perf)>*{grid-column:1/-1}
+  .web #day>.col>.perf,.web #day>.col>.sess{grid-column:auto}
+  .web #day>.col>.perf:has(+.dayhead){grid-column:1/-1}
+  .web .evo .gb.col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+}
+@media (min-width:1000px){
+  .web #day>.col:has(>.pulse){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .web #day>.col:has(>.pulse)>*{grid-column:1/-1}
+  .web #day>.col>.pulse,.web #day>.col>.pulse+.hero{grid-column:auto}
+}
+/* celular deitado: barras baixas para sobrar tela */
+@media (max-height:480px) and (max-width:999px){.web{--barra:44px} .web .nav:not(:has(#tab-onb)) .tab{flex-direction:row;justify-content:center;min-height:36px;padding:2px} .web .save .btn{min-height:40px;padding-block:8px}}

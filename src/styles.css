@@ -701,3 +701,6 @@ h1 .tagline{color:var(--muted)}
 #qMusc,#qEquip{display:flex;flex-direction:column;gap:10px} #qMusc .ql,#qEquip .ql{margin-top:4px}
 .card.koranosave{border-color:var(--warn);background:var(--warn-soft)}
 .card.koranosave .exname{color:var(--warn)}
+
+/* menu ⋯ do dia: fica sempre no canto direito (título comprido empurrava o botão para a esquerda e o menu saía da tela) */
+#day .dayhead:has(>.menu){flex-wrap:nowrap} #day .dayhead:has(>.menu)>div{min-width:0;flex:1} #day .dayhead>.menu{flex:none}
