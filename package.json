@@ -8,6 +8,13 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node scripts/build.mjs && node --test tests/*.test.mjs",
-    "auditar": "node scripts/auditar.mjs"
+    "auditar": "node scripts/auditar.mjs",
+    "build:web": "node scripts/build-web.mjs",
+    "web": "node scripts/servir-web.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@supabase/supabase-js": "2.120.0"
   }
 }

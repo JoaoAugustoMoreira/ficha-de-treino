@@ -1,19 +1,9 @@
 // Gera o app em um arquivo só, com os dados embutidos:
 //  - index.html             página completa (GitHub Pages / navegador)
 //  - dist/ficha-de-treino.html  versão para publicar no Claude (sem <html>/<head>)
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-const r = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
-const DATA = {
-  padroes: JSON.parse(r("data/padroes.json")),
-  exercicios: JSON.parse(r("data/exercicios.json")),
-  divisoes: JSON.parse(r("data/divisoes.json")),
-  objetivos: JSON.parse(r("data/objetivos.json")),
-  esportes: JSON.parse(r("data/esportes.json")),
-  evidencias: JSON.parse(r("data/evidencias.json")),
-  habilidades: JSON.parse(r("data/habilidades.json")),
-};
-const version = JSON.parse(r("package.json")).version;
-const js = `const APP_VERSION=${JSON.stringify(version)};\nconst DATA=${JSON.stringify(DATA)};\n${r("src/engine.js")}\n${r("src/app.js")}\n${r("src/corpo.js")}\n${r("src/charts.js")}`;
+import { writeFileSync, mkdirSync } from "node:fs";
+import { r, version, DATA, montarJs } from "./montar.mjs";
+const js = montarJs();
 const page = r("src/shell.html").replace("/*@CSS*/", () => r("src/styles.css")).replace("/*@JS*/", () => js);
 mkdirSync(new URL("../dist/", import.meta.url), { recursive: true });
 writeFileSync(new URL("../dist/ficha-de-treino.html", import.meta.url), page);

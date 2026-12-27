@@ -1128,8 +1128,11 @@ function readSports(){ return $$(".esprow").map(r=>{ const i=r.dataset.i; return
 /* ---------- estado e armazenamento ---------- */
 let state={pf:null,plan:null,sessions:[],checkins:[],prefs:{swap:{}},analysis:null,current:null,leve:false,editing:false};
 const LS="ficha-iniciante";
+/* versão web (conta própria, src/web.js). No artifact e no arquivo local, WEB é null e nada muda */
+const WEB=typeof KORA_WEB==="undefined"?null:KORA_WEB;
 const store={mode:"local",db:null,uid:null,
-  async init(){ try{ if(window.claude&&claude.use){ const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]); const uid=user?await user.id():null; if(db&&uid){ this.db=db; this.uid=uid; this.mode="db"; } } }catch(e){} },
+  async init(){ if(WEB){ const {db,uid}=await WEB.entrar(); this.db=db; this.uid=uid; this.mode="db"; return; }
+    try{ if(window.claude&&claude.use){ const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]); const uid=user?await user.id():null; if(db&&uid){ this.db=db; this.uid=uid; this.mode="db"; } } }catch(e){} },
   col(){ return this.db.collection("data/users/"+this.uid); },
   /* ARMAZENAMENTO É CONTRATO: a chave LS, o caminho data/users/<id> e os ids dos documentos (perfil, prefs, s_<ts>, ck_…) nunca mudam
      entre versões, senão quem já usa perde o histórico (tests/armazenamento.test.mjs). */
@@ -1694,7 +1697,7 @@ function susHtml(){ const p=state.prefs, first=state.sessions.filter(s=>s.ex).ma
   if(p.susFeito||!first||(p.susAdiado&&p.susAdiado>todayISO())) return "";
   const dias=Math.round((new Date(todayISO()+"T12:00:00")-new Date(first+"T12:00:00"))/864e5); if(dias<7) return "";
   return `<details class="card sus" id="susBox"><summary><b>Como está o Kora para você?</b> <small class="note">10 perguntas · 1 min</small></summary><div class="gb">
-    <p class="note">De 1 (discordo totalmente) a 5 (concordo totalmente). Ajuda o João a deixar o app mais fácil.</p>
+    <p class="note">De 1 (discordo totalmente) a 5 (concordo totalmente). ${WEB?"Ajuda a deixar o app mais fácil.":"Ajuda o João a deixar o app mais fácil."}</p>
     ${SUS.map((q,i)=>`<div><p style="margin:6px 0 4px">${i+1}. ${esc(q)}</p><div class="qchips susq" data-i="${i}">${[1,2,3,4,5].map(v=>`<button type="button" class="qc" data-v="${v}" aria-pressed="false">${v}</button>`).join("")}</div></div>`).join("")}
     <label class="ql">Algo que você mudaria? (opcional)<input id="susTxt" maxlength="300"></label>
     <div class="askrow"><button class="ckbtn" id="susOk" type="button">Ver minha nota</button><button class="ghost" id="susLater" type="button">Agora não</button></div>
@@ -1706,13 +1709,17 @@ function bindSus(){ if(!$("#susBox")) return; const r=Array(10).fill(null);
     const txt=$("#susTxt").value.trim(); state.prefs.susFeito={nota:n,data:todayISO(),r}; store.put("prefs",state.prefs).catch(()=>{});
     const msg=`Kora ${APP_VERSION} · avaliação: ${n}/100 · respostas ${r.join(",")}${txt?" · "+txt:""}`;
     $("#susOut").innerHTML=`<p class="exnote">Sua nota para o Kora: <b>${n}/100</b>${n>=68?" (acima da média dos apps)":" (abaixo da média dos apps: sua opinião ajuda muito)"}. Obrigado!</p>
-      <div class="askrow"><a class="ckbtn" style="text-align:center;text-decoration:none" href="${waLink(msg)}" target="_blank" rel="noopener">Enviar para o João pelo WhatsApp</a></div><p class="note">Você vê a mensagem antes de enviar.</p>`; }; }
+      <div class="askrow"><a class="ckbtn" style="text-align:center;text-decoration:none" href="${waLink(msg)}" target="_blank" rel="noopener">Enviar para o João pelo WhatsApp</a></div><p class="note">Você vê a mensagem antes de enviar.</p>`;
+    if(WEB){ $("#susOut .askrow").remove(); $("#susOut .note").remove(); WEB.relato("avaliacao",msg).catch(()=>setStatus("Não consegui enviar a avaliação agora.")); } }; }
 function openProblema(){ const sh=$("#sheet"); $("#sheetT").textContent="Achei um problema";
   $("#sheetL").innerHTML=`<p class="note">Conte o que aconteceu (o que você tocou, o que esperava, o que apareceu). A mensagem leva a versão do app e a tela.</p>
     <textarea id="probTxt" rows="4" maxlength="600" style="width:100%;box-sizing:border-box;font:15px var(--body);padding:10px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg)"></textarea>
     <a class="ckbtn" id="probGo" style="text-align:center;text-decoration:none" href="#" target="_blank" rel="noopener">Enviar para o João pelo WhatsApp</a>`;
-  const upd=()=>{ $("#probGo").href=waLink(`Kora ${APP_VERSION} · problema na tela "${(state.plan&&state.plan.days.find(d=>d.key===state.current)||{}).n||state.current}": ${$("#probTxt").value.trim()}`); }; $("#probTxt").oninput=upd; upd();
-  const close=()=>{ sh.hidden=true; document.body.style.overflow=""; }; $("#sheetX").onclick=close; sh.querySelector(".sheet-bg").onclick=close; $("#probGo").addEventListener("click",()=>setTimeout(close,300));
+  const txt=()=>`Kora ${APP_VERSION} · problema na tela "${(state.plan&&state.plan.days.find(d=>d.key===state.current)||{}).n||state.current}": ${$("#probTxt").value.trim()}`;
+  const upd=()=>{ $("#probGo").href=waLink(txt()); }; $("#probTxt").oninput=upd; upd();
+  const close=()=>{ sh.hidden=true; document.body.style.overflow=""; }; $("#sheetX").onclick=close; sh.querySelector(".sheet-bg").onclick=close; if(!WEB) $("#probGo").addEventListener("click",()=>setTimeout(close,300));
+  else { const g=document.createElement("button"); g.type="button"; g.className="ckbtn"; g.id="probGo"; g.textContent="Enviar"; $("#probGo").replaceWith(g);
+    g.onclick=async()=>{ if(!$("#probTxt").value.trim()){ $("#probTxt").focus(); return; } g.disabled=true; try{ await WEB.relato("problema",txt()); close(); setStatus("Enviado. Obrigado!"); }catch(e){ g.disabled=false; setStatus("Não consegui enviar agora. Tente de novo."); } }; }
   sh.hidden=false; document.body.style.overflow="hidden"; setTimeout(()=>$("#probTxt").focus(),50); }
 function renderHist(){
   const ss=state.sessions.slice().sort((a,b)=>b.ts-a.ts), wear=state.pf.wear;
@@ -1787,7 +1794,7 @@ function renderGuia(){ if(state.pf&&!state.prefs.guiaVisto){ state.prefs.guiaVis
   ${sec("8. Treino leve e cansaço",`<p>Dormiu mal, está doente ou muito cansado? Em Opções do dia, marque <b>Treino leve</b>: metade das séries, sem forçar. A cada 6–10 semanas, ou quando a ficha mostrar 2 sinais de cansaço (cargas caindo, sono curto, recuperação baixa no relógio), faça uma semana inteira leve. Ela não conta para a progressão.</p>`)}
   ${sec("9. Cardio",`<p><b>Zona 2</b>: ritmo em que dá para conversar em frases curtas (60–70% da FC máxima). Melhora a saúde do coração e a recuperação. <b>4×4</b>: 4 min forte (só palavras soltas) + 3 min leve, 4 vezes. Melhora rápido o condicionamento (VO₂máx). A OMS recomenda <b>150–300 min por semana</b> de atividade moderada para saúde. Se for fazer cardio no mesmo dia das pernas, prefira bike e faça depois da musculação.</p>`)}
   ${sec("10. Relógio: o que anotar",wearTxt+`<p>Os números do relógio são complemento: um dia ruim isolado não quer dizer nada; a ficha olha a média da semana e compara com as suas 4 semanas anteriores.</p>`)}
-  ${sec("11. Análise semanal",`<p>Uma vez por semana (domingo ou segunda), abra o <b>Histórico</b> e toque em <b>Analisar meu treino</b>. O Claude lê seus registros e diz o que está evoluindo, o que travou, o que fazer no próximo treino e se é hora de semana leve. A análise fica guardada e você vê as das semanas anteriores.</p>
+  ${WEB?"":sec("11. Análise semanal",`<p>Uma vez por semana (domingo ou segunda), abra o <b>Histórico</b> e toque em <b>Analisar meu treino</b>. O Claude lê seus registros e diz o que está evoluindo, o que travou, o que fazer no próximo treino e se é hora de semana leve. A análise fica guardada e você vê as das semanas anteriores.</p>
     <p><b>Quer receber automático?</b> Peça ao seu Claude, numa conversa: <i>"Crie uma tarefa agendada todo domingo às 20h que leia os dados da minha Kora [cole o link da ficha] e me mande a análise semanal."</i> Isso depende do seu plano do Claude; se não der, use o botão.</p>`)}
   ${sec("12. Alimentação e sono",`<p><b>Proteína:</b> ${prot}, dividida em 3–4 refeições. É o que mais ajuda o treino a virar músculo. <b>Sono:</b> 7 h ou mais por noite; abaixo de 6,5 h a recuperação e o desempenho caem.</p>`)}
   ${sec("Base científica",`<p>Cada regra da ficha aponta para a sua fonte. Força da evidência: alta, moderada, baixa ou opinião de especialistas.</p><ul class="refs">${DATA.evidencias.map(e=>`<li><b>${esc(e.tema)}:</b> ${esc(e.regra)} <small>(${esc(e.tipo)}; evidência ${esc(e.forca)}. ${esc(e.fontes.join("; "))})</small></li>`).join("")}</ul>
@@ -1826,10 +1833,12 @@ const FAQ=[
 ["Quero emagrecer: musculação ajuda?","Sim. Mesmo sem dieta, a musculação reduz um pouco a gordura, inclusive a da barriga. Para emagrecer sem perder músculo, coma um pouco menos do que gasta (déficit moderado, até ~500 kcal por dia), mantenha a proteína alta e continue treinando pesado."],
 ["Tenho pouco tempo. Vale a pena treinar 30 minutos?","Vale. Treinos curtos com exercícios compostos e bisets (dois exercícios alternados, como supino e remada) dão bons resultados. Para a saúde, 30–60 minutos de musculação por semana já reduzem o risco de várias doenças."],
 ["De onde vem o nome Kora?","Kora junta duas palavras. Core, em inglês, é o centro do corpo, de onde sai a força. Cor, em latim, quer dizer coração: é a mesma raiz de \"coragem\" e \"cordial\". Força e saúde num nome só."]];
+/* na versão web os dados ficam na conta do Kora e ainda não há análise pelo Claude */
+const FAQ_WEB=FAQ.filter(([q])=>q!=="O que é a análise semanal?").map(([q,a])=>q==="Meus dados ficam salvos onde?"?[q,"Na sua conta do Kora, e você abre em qualquer aparelho. Sem internet, o treino fica guardado no aparelho e sobe quando a conexão voltar. Em Perfil → Sua conta você baixa tudo ou apaga a conta."]:[q,a]);
 function koraNote(){ const n=$("#koraNote"); if(n) n.hidden=!n.hidden; }
 function renderFaq(){
   $("#day").innerHTML=`<div class="col"><div class="dayhead"><h2>Dúvidas</h2>${!state.pf||state.editing?'<button class="link" id="backOnb" type="button">← Voltar ao questionário</button>':""}</div>
-    ${FAQ.map(([q,a],i)=>`<details class="gd"${i?"":" open"}><summary>${esc(q)}</summary><div class="gb"><p>${esc(a)}</p></div></details>`).join("")}
+    ${(WEB?FAQ_WEB:FAQ).map(([q,a],i)=>`<details class="gd"${i?"":" open"}><summary>${esc(q)}</summary><div class="gb"><p>${esc(a)}</p></div></details>`).join("")}
     <button class="ghost" id="toGuia" type="button">Guia completo: RPE, divisões, cardio, ciência</button></div>`;
   $("#toGuia").onclick=()=>{ state.current="guia"; render(); window.scrollTo({top:0}); };
   if($("#backOnb")) $("#backOnb").onclick=()=>{ state.current="onb"; render(); window.scrollTo({top:0}); }; }
@@ -1857,7 +1866,7 @@ function renderPerfil(){ const p=state.pf, pl=state.plan, G=GOALS[p.objetivo];
     <details><summary>Backup dos dados</summary><p class="note">Copie o texto abaixo e guarde (ex.: nas Notas). Para restaurar, cole e toque em Importar.</p>
       <textarea id="bk" rows="5" style="width:100%;box-sizing:border-box;font:12px var(--mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px">${esc(JSON.stringify({sessions:state.sessions,checkins:state.checkins,pf:state.pf,prefs:state.prefs}))}</textarea>
       <div class="askrow" style="margin-top:8px"><button class="ckbtn" id="bkCopy" type="button">Copiar backup</button><button class="ghost" id="bkImp" type="button">Importar</button></div></details>
-    <div class="askrow"><button class="ghost" id="probBtn2" type="button">⚠️ Achei um problema</button></div></div>`;
+    <div class="askrow"><button class="ghost" id="probBtn2" type="button">⚠️ Achei um problema</button></div>${WEB?WEB.contaHtml():""}</div>`; if(WEB) WEB.contaLigar();
   $("#toPlano").onclick=()=>{ state.current="plano"; render(); window.scrollTo({top:0}); };
   $("#resetAsk").onclick=()=>{ $("#resetConfirm").hidden=false; $("#resetAsk").hidden=true; };
   $("#resetNo").onclick=()=>{ $("#resetConfirm").hidden=true; $("#resetAsk").hidden=false; };
@@ -1910,11 +1919,11 @@ function needsWeekly(){ const wk=weekStart(todayISO()); const recent=state.sessi
 $("#saveBtn").onclick=saveDay; $("#restX").onclick=closeRest; $("#restAdd").onclick=()=>{ rest.end=Math.max(rest.end,Date.now())+30000; rest.fired=false; $("#rest").classList.remove("over"); tickRest(); };
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&!$("#rest").hidden) tickRest(); });
 (async()=>{
-  draft.data=draftLocal(); if($("#koraH")) $("#koraH").onclick=koraNote; 
-  await store.init(); const o=await store.load();
+  if($("#koraH")) $("#koraH").onclick=koraNote;
+  await store.init(); draft.data=draftLocal(); const o=await store.load();
   if(o.failed){ $("#day").innerHTML=`<div class="col"><article class="card"><div class="exname">Não consegui carregar seus treinos</div>
     <p class="exnote">Seus dados estão salvos na sua conta, mas a conexão falhou agora. <b>Não precisa se cadastrar de novo.</b> Verifique a internet e tente outra vez.</p>
-    <div class="askrow"><button class="ckbtn" type="button" onclick="location.reload()">Tentar de novo</button></div></article></div>`; return; }
+    <div class="askrow"><button class="ckbtn" type="button" id="deNovo">Tentar de novo</button></div></article></div>`; $("#deNovo").onclick=()=>location.reload(); return; }
   state.sessions=o.sessions||[]; state.checkins=o.checkins||[]; state.prefs=Object.assign({swap:{}},o.prefs||{}); state.pf=o.pf||null; state.analysis=o.analysis||null; state.anHist=(o.anHist||[]).sort((a,b)=>a.semana<b.semana?1:-1);
   if(state.pf) state.plan=withExtras(buildPlan(state.pf)); state.leve=deloadAtivo();
   const dd=o.draft&&o.draft.type==="draft"&&o.draft.date===todayISO()?o.draft:null; draft.remote=!!dd; draft.bakR=!!(o.bak&&o.bak.date===todayISO()); draft.bak=draft.bakR?o.bak:null;
