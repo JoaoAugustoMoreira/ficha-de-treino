@@ -15,7 +15,7 @@ Kora (core + cor, "coração" em latim) é um app de treino de musculação para
 - `src/charts.js` — Desempenho: mapa muscular, treinos/semana, dias de treino, volume semanal, equilíbrio muscular.
 - `src/corpo.js` — contornos anatômicos do boneco (gerado por `scripts/importar-corpo.mjs` a partir de react-native-body-highlighter, MIT; licença em `vendor/`). Não edite à mão.
 - `src/styles.css`, `src/shell.html` — estilo e casca da página.
-- `data/*.json` — base: `exercicios.json` (366 exercícios), `padroes.json`, `divisoes.json`, `objetivos.json`, `esportes.json`, `habilidades.json`, `evidencias.json` (47 evidências com DOI).
+- `data/*.json` — base: `exercicios.json` (366 exercícios), `padroes.json`, `divisoes.json`, `objetivos.json`, `esportes.json`, `habilidades.json`, `evidencias.json` (51 evidências com DOI).
 - `scripts/gerar-dicas.mjs` — gera a dica de execução de cada exercício (regras por família de movimento). Rode depois de adicionar exercícios.
 - `scripts/classificar-equipamento.mjs` — preenche `precisa` (equipamento) nos exercícios de casa. Rode depois de adicionar exercícios com local `casa`.
 - `scripts/importar-free-exercise-db.mjs` — importa exercícios do free-exercise-db (domínio público).
