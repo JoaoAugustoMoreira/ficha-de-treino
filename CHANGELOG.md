@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.3 — 2026-12-28 · evidências de jiu-jitsu
+- **4 evidências novas, com DOI conferido no PubMed (agora são 51):** o que o jiu-jitsu exige (Andreato 2017, James 2016), lesões no jiu-jitsu (Stegerhoek 2025, Moriarty 2019, Petrisor 2019), destreino (Bosquet 2013) e musculação antes do cardio (Murlasits 2018, Eddens 2018).
+- **Perfil "Jiu-jitsu / luta"** cita as duas evidências de jiu e o resumo diz o que mais pesa no esporte: força máxima e de resistência. Antes a base só tinha estudos de lutas de golpe.
+
 ## 0.19.2 — 2026-12-27 · backup inteiro e erro com a causa certa
 - **Importar backup no modo local:** para quem já tinha perfil, o último treino importado aparecia na tela, mas podia não ser gravado e sumia ao reabrir. Agora entra na lista antes de gravar.
 - **Mensagem de erro:** no modo local, treino, perfil ou backup que não foi gravado dizia "Verifique a conexão". Agora diz que o problema é o navegador e o que fazer.

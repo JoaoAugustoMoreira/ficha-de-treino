@@ -278,10 +278,12 @@
         "Remada apoiada no banco",
         "Levantamento romeno"
       ],
-      "resumo": "Core de estabilidade, costas e posterior fortes para pegada, quedas e golpes.",
+      "resumo": "Força máxima e de resistência (o que mais separa níveis no jiu), core de estabilidade, costas e posterior fortes para pegada e quedas.",
       "ev": [
         "core-lutas",
-        "prevencao-geral"
+        "prevencao-geral",
+        "grappling-perfil",
+        "bjj-lesoes"
       ]
     },
     "Crossfit / funcional": {

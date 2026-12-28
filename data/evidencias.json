@@ -651,5 +651,65 @@
     "fontes": [
       "Halonen et al., 2024 — Scandinavian Journal of Medicine & Science in Sports — doi:10.1111/sms.14739"
     ]
+  },
+  {
+    "id": "grappling-perfil",
+    "tema": "O que o jiu-jitsu exige",
+    "regra": "No jiu-jitsu, força máxima, isométrica e de resistência acompanham o melhor desempenho; o VO₂máx (42–52 mL/kg/min nos estudos) não separa atletas de níveis diferentes. Nas lutas de agarre, os melhores se destacam em esforços anaeróbios mais longos.",
+    "usadoEm": [
+      "jiu-jitsu / luta",
+      "condicionamento"
+    ],
+    "tipo": "revisão sistemática",
+    "forca": "baixa",
+    "fontes": [
+      "Andreato et al., 2017 — Sports Medicine - Open — doi:10.1186/s40798-016-0069-5",
+      "James et al., 2016 — Sports Medicine — doi:10.1007/s40279-016-0493-1"
+    ]
+  },
+  {
+    "id": "bjj-lesoes",
+    "tema": "Lesões no jiu-jitsu",
+    "regra": "Cerca de 5,5 lesões por 1.000 horas de treino; quase 9 em 10 acontecem no treino, a maioria no rola. Joelho e ombro são os locais mais atingidos. Mais dias de tatame por semana, mais lesão; mais anos de prática, menos.",
+    "usadoEm": [
+      "jiu-jitsu / luta",
+      "prevenção"
+    ],
+    "tipo": "estudo observacional",
+    "forca": "baixa",
+    "fontes": [
+      "Stegerhoek et al., 2025 — BMJ Open Sport & Exercise Medicine — doi:10.1136/bmjsem-2024-002322",
+      "Moriarty et al., 2019 — Physical Therapy in Sport — doi:10.1016/j.ptsp.2019.06.012",
+      "Petrisor et al., 2019 — Sports Health — doi:10.1177/1941738119849112"
+    ]
+  },
+  {
+    "id": "destreino",
+    "tema": "Parar de treinar (destreino)",
+    "regra": "Parar a musculação reduz força submáxima, força máxima e potência, e a perda cresce com o tempo parado. Quem já treinava perde menos que quem era inativo.",
+    "usadoEm": [
+      "pausas",
+      "readaptação"
+    ],
+    "tipo": "meta-análise",
+    "forca": "moderada",
+    "fontes": [
+      "Bosquet et al., 2013 — Scandinavian Journal of Medicine & Science in Sports — doi:10.1111/sms.12047"
+    ]
+  },
+  {
+    "id": "ordem-concorrente",
+    "tema": "Ordem: musculação antes do cardio",
+    "regra": "Na mesma sessão, fazer a musculação antes do cardio rende mais força de pernas; a ordem não muda o VO₂máx nem a hipertrofia.",
+    "usadoEm": [
+      "ordem dos exercícios",
+      "cardio"
+    ],
+    "tipo": "meta-análise",
+    "forca": "moderada",
+    "fontes": [
+      "Murlasits et al., 2018 — Journal of Sports Sciences — doi:10.1080/02640414.2017.1364405",
+      "Eddens et al., 2018 — Sports Medicine — doi:10.1007/s40279-017-0784-1"
+    ]
   }
 ]
